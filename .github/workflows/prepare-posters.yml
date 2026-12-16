@@ -1,0 +1,33 @@
+name: Prepare Masar posters with official logo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/replace-legacy-logos.py"
+      - "مجلد جديد/**"
+      - ".github/workflows/prepare-posters.yml"
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image tools
+        run: pip install pillow opencv-python-headless numpy
+      - name: Replace legacy logos on copies
+        run: python scripts/replace-legacy-logos.py
+      - name: Commit campaign-ready copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campaign-ready/
+          if git diff --cached --quiet; then
+            echo "No poster changes to commit"
+          else
+            git commit -m "Prepare four posters with official Masar logo"
+            git push
+          fi
