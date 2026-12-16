@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Masar Campaign Manifest",
+  "type": "object",
+  "required": [
+    "campaign_id",
+    "name",
+    "status",
+    "objective",
+    "audience",
+    "creative_platform",
+    "assets"
+  ],
+  "properties": {
+    "campaign_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in-production",
+        "needs-approval",
+        "approved",
+        "archived"
+      ]
+    },
+    "objective": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "creative_platform": {
+      "type": "string"
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "format",
+          "headline",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "1:1",
+              "4:5",
+              "9:16",
+              "16:9"
+            ]
+          },
+          "headline": {
+            "type": "string"
+          },
+          "copy": {
+            "type": "string"
+          },
+          "visual_direction": {
+            "type": "string"
+          },
+          "prompt_file": {
+            "type": "string"
+          },
+          "source_file": {
+            "type": "string"
+          },
+          "export_file": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "generated",
+              "qa-failed",
+              "needs-approval",
+              "approved"
+            ]
+          }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "boolean"
+        },
+        "logo": {
+          "type": "boolean"
+        },
+        "arabic": {
+          "type": "boolean"
+        },
+        "dimensions": {
+          "type": "boolean"
+        },
+        "claims": {
+          "type": "boolean"
+        },
+        "contrast": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
