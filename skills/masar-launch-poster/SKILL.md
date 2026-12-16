@@ -18,9 +18,9 @@ The four originals are in `مجلد جديد/`:
 ## Style lock
 - Keep the emerald/leaf-green gradient family; white logo and typography; restrained pale-green accents.
 - Keep the logo centered near the top, not redrawn, recolored or generated.
-- Match the original Arabic headline weight, scale, centered alignment and white color. The exact font family cannot be confirmed from raster JPGs; do not claim an exact font name. Compare output visually against the references.
+- Use **Readex Pro** for Arabic headlines and supporting copy, verified from the live Masar website source. Keep the original bold display weight, strong scale, centered alignment and white color. Wait for the font to load before Canvas export. The website also loads Aref Ruqaa for decorative display use; do not substitute it for the poster's bold sans headline.
 - Preserve white line-art motifs, route/pin language, irregular dry-brush photo cutouts, and the bottom website pill between thin white horizontal rules.
-- The four originals are style references only. Never overwrite them or use their old logo in final exports. Use the current official logo as a separate compositing layer.
+- The four originals are style references only. Never overwrite them, crop them, or send them as image-generation/edit inputs. Generate new imagery from text prompts using their visual language as a written style guide. Never use their old logo in final exports. Use `campaign-ready/official-logo-white.png` as a separate transparent compositing layer.
 - Vary only among the four reference composition devices: collage, map/route, smartphone, magnifying glass. No unrelated art direction.
 
 ## Pre-launch campaign architecture
