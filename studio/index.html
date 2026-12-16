@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="brand"><img src="https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png" alt="شعار مسار"><div><strong>استوديو حملات مسار</strong><small>MASAR · CAMPAIGN WORKSPACE</small></div></div><div class="top-meta">منظومة تخطيط وإنتاج الأصول التسويقية</div></header>
+<header class="top"><div class="brand"><img src="https://raw.githubusercontent.com/hamdy20022022-hub/Masar-map/main/logo-white.png" alt="شعار مسار"><div><strong>استوديو حملات مسار</strong><small>MASAR · CAMPAIGN WORKSPACE</small></div></div><div class="top-meta">منظومة تخطيط وإنتاج الأصول التسويقية</div></header>
 <div class="shell">
 <aside class="side"><h3>مساحة العمل</h3><nav class="nav">
 <button class="active" data-page="overview">نظرة عامة</button><button data-page="brief">موجز الحملة</button><button data-page="sequence">خطة المحتوى</button><button data-page="assets">الأصول الإبداعية</button><button data-page="studio">مصمم البوستر</button><button data-page="ai">مولد الصور AI</button><button data-page="delivery">التسليم والتصدير</button>
@@ -33,7 +33,7 @@
 <div class="field full"><label>الإجراء المطلوب من الجمهور (CTA)</label><input id="cta" value="اكتشف اليمن مع مسار"></div>
 <div class="field full"><label>حقائق أو مزايا مؤكدة يمكن ذكرها فقط</label><textarea id="proof" placeholder="أضف هنا معلومات مؤكدة عن المنتج. اترك الحقل فارغاً إن لم تتوفر.">استكشاف الوجهات اليمنية والتعرّف على المحافظات.</textarea></div>
 </div></div>
-<div class="panel"><h2>قواعد الهوية</h2><div class="grid2"><div class="field"><label>اللون الأساسي</label><input id="brandGreen" value="#174d43"></div><div class="field"><label>اللون المساند</label><input id="brandGold" value="#d6a15d"></div><div class="field full"><label>مصدر الشعار الرسمي</label><input value="مستودع masar · logo-white.png" disabled></div></div><p class="muted">لا تستبدل الشعار الرسمي بنص أو رسم بديل في ملفات التسليم النهائية. حافظ على مساحة تنفس حوله.</p></div>
+<div class="panel"><h2>قواعد الهوية</h2><div class="grid2"><div class="field"><label>اللون الأساسي</label><input id="brandGreen" value="#174d43"></div><div class="field"><label>اللون المساند</label><input id="brandGold" value="#d6a15d"></div><div class="field full"><label>مصدر الشعار الرسمي</label><input value="مستودع Masar-map · الشعار الرسمي الحالي" disabled></div></div><p class="muted">لا تستبدل الشعار الرسمي بنص أو رسم بديل في ملفات التسليم النهائية. حافظ على مساحة تنفس حوله.</p></div>
 </section>
 <section id="page-sequence" class="page hidden">
 <div class="pagehead"><div><h1>خطة المحتوى</h1><div class="muted">تسلسل مقترح يربط كل منشور بهدف واضح داخل الحملة.</div></div><button class="primary" id="regenerate">إعادة توليد النصوص المقترحة</button></div><div class="panel"><div id="sequenceList" class="cards"></div></div>
@@ -115,7 +115,7 @@ if(mode==='minimal'){ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.beginPath();ctx.
 ctx.restore();ctx.fillStyle=accent;ctx.fillRect(w*.07,h*.075,w*.86,3);ctx.fillStyle=accent;ctx.font='bold '+Math.round(25*scale)+'px Tahoma';ctx.textAlign='right';ctx.fillText($('posterEyebrow').value,w*.92,h*.13);
 const base=h*.59;wrap($('posterHeadline').value,w*.92,base,w*.76,Math.round(86*scale),'bold '+Math.round(68*scale)+'px Tahoma','#fff');wrap($('posterSub').value,w*.92,base+Math.round(180*scale),w*.72,Math.round(48*scale),Math.round(28*scale)+'px Tahoma','#e3eee7');
 ctx.fillStyle=accent;ctx.fillRect(w*.07,h*.9,w*.86,2);ctx.fillStyle='#fff';ctx.font=Math.round(23*scale)+'px Tahoma';ctx.textAlign='right';ctx.fillText($('posterFooter').value,w*.92,h*.945);
-const logo=new Image();logo.crossOrigin='anonymous';logo.onload=()=>{ctx.drawImage(logo,w*.07,h*.15,Math.min(w*.22,230*scale),Math.min(h*.08,95*scale))};logo.onerror=()=>{};logo.src='https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png'}
+const logo=new Image();logo.crossOrigin='anonymous';logo.onload=()=>{ctx.drawImage(logo,w*.07,h*.15,Math.min(w*.22,230*scale),Math.min(h*.08,95*scale))};logo.onerror=()=>{};logo.src='https://raw.githubusercontent.com/hamdy20022022-hub/Masar-map/main/logo-white.png'}
 ['template','format','posterEyebrow','posterHeadline','posterSub','posterFooter','posterAccent'].forEach(id=>$(id).addEventListener('input',drawPoster));$('downloadPoster').onclick=()=>{drawPoster();setTimeout(()=>{try{canvas.toBlob(b=>b&&download('masar-poster-'+$('format').value+'.png',b))}catch(e){toast('تعذر التصدير؛ تحقق من تحميل الشعار والاتصال')}} ,500)};
 $('randomIdea').onclick=()=>{const picks=[['اليمن أقرب مما تتخيل','اكتشف أماكن وتجارب تنتظر أن تكون جزءاً من حكايتك.'],['ماذا تخبئ لك اليمن؟','حكايات ووجهات وتفاصيل تنتظر أن تكتشفها.'],['22 محافظة.. عوالم لا تشبه بعضها','من الجبال إلى السواحل، لكل وجهة طابعها الخاص.'],['كل رحلة لها حكاية','ابدأ حكايتك القادمة مع مسار.']];const p=picks[Math.floor(Math.random()*picks.length)];$('posterHeadline').value=p[0];$('posterSub').value=p[1];drawPoster()};
 
