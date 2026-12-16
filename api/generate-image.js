@@ -5,15 +5,17 @@ const ALLOWED_MODEL_PATHS = new Set([
 const API_BASE = "https://api.higgsfield.ai";
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 function auth() {
-  const credentials = process.env.HF_CREDENTIALS || "";
+  const credentials = (process.env.HF_CREDENTIALS || "").trim();
   return credentials ? { Authorization: `Key ${credentials}` } : null;
 }
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "GET" && req.query?.health === "1") {
-    const raw = process.env.HF_CREDENTIALS || "";
+    const raw = (process.env.HF_CREDENTIALS || "").trim();
     const parts = raw.split(":");
-    return res.status(200).json({ configured: raw.length > 0, credentialFormatValid: parts.length === 2 && parts.every(part => part.trim().length > 0) });
+    const pairFormat = parts.length === 2 && parts.every(part => part.trim().length > 0);
+    const singleKeyFormat = raw.length > 0 && !raw.includes(":") && !/\s/.test(raw);
+    return res.status(200).json({ configured: raw.length > 0, credentialFormatValid: pairFormat || singleKeyFormat });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const authorization = auth();
@@ -21,12 +23,14 @@ module.exports = async function handler(req, res) {
   const body = req.body || {};
   try {
     if (body.action === "health") {
-      const raw = process.env.HF_CREDENTIALS || "";
+      const raw = (process.env.HF_CREDENTIALS || "").trim();
       const parts = raw.split(":");
+      const pairFormat = parts.length === 2 && parts.every(part => part.trim().length > 0);
+      const singleKeyFormat = raw.length > 0 && !raw.includes(":") && !/\s/.test(raw);
       return res.status(200).json({
         configured: raw.length > 0,
-        credentialFormatValid: parts.length === 2 && parts.every(part => part.trim().length > 0),
-        message: raw.length === 0 ? "HF_CREDENTIALS is missing" : (parts.length === 2 && parts.every(part => part.trim().length > 0) ? "Credentials are present in KEY_ID:KEY_SECRET format" : "Credentials are present but format should be KEY_ID:KEY_SECRET")
+        credentialFormatValid: pairFormat || singleKeyFormat,
+        message: raw.length === 0 ? "HF_CREDENTIALS is missing" : (pairFormat ? "Legacy KEY_ID:KEY_SECRET format detected" : singleKeyFormat ? "Complete API key format detected" : "Credential format is not recognized")
       });
     }
     if (body.action === "upload-url") {
