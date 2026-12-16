@@ -1,0 +1,27 @@
+name: Extract poster ZIP
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-zip.yml"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive
+        run: |
+          test -f "مجلد جديد.zip"
+          unzip -o "مجلد جديد.zip" -d .
+          test -d "مجلد جديد"
+          find "مجلد جديد" -maxdepth 1 -type f -print
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "مجلد جديد"
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract poster images from ZIP"
+            git push
+          fi
