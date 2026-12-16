@@ -21,7 +21,7 @@ Source: direct visual inspection of the four original JPG poster references in `
 - Overall feel: energetic, recognizable social campaign with consistent hierarchy.
 
 ## Typography note
-The supplied originals are raster JPGs. The exact font family cannot be confirmed from pixels alone. Preserve the visible character (bold Arabic sans, centered, strong white hierarchy) and compare rendered output against references. Do not guess a font name and call it exact.
+The live Masar website source (`hamdy20022022-hub/masar/index.html` and `styles.css`) explicitly loads **Readex Pro** for the interface and **Aref Ruqaa** for its decorative display wordmark. Use Readex Pro for poster headlines and supporting Arabic copy to preserve the campaign's bold, legible sans-serif character; reserve Aref Ruqaa for a deliberate decorative accent only when needed. Do not fall back to Tahoma or browser-default Arabic fonts. Wait for the web font to load before rasterizing Canvas text.
 
 ## Hard exclusions
 - No invented art direction, unrelated palettes or font systems.
