@@ -10,6 +10,11 @@ function auth() {
 }
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  if (req.method === "GET" && req.query?.health === "1") {
+    const raw = process.env.HF_CREDENTIALS || "";
+    const parts = raw.split(":");
+    return res.status(200).json({ configured: raw.length > 0, credentialFormatValid: parts.length === 2 && parts.every(part => part.trim().length > 0) });
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const authorization = auth();
   if (!authorization) return res.status(503).json({ error: "Higgsfield API is not configured. Set HF_CREDENTIALS in the server environment." });
