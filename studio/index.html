@@ -2,85 +2,109 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masar Poster Studio</title>
+<meta name="theme-color" content="#123e36">
+<title>Masar Campaign Studio</title>
 <style>
-:root{--deep:#174d43;--green:#2c806b;--gold:#d79a55;--cream:#fbfaf5;--ink:#173b35}
-*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(120deg,#123c35,#246d5c);color:white;padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:14px}.brand img{width:108px;height:52px;object-fit:contain}.brand small{display:block;color:#c6ddd4;margin-top:5px}
-main{max-width:1400px;margin:auto;padding:24px;display:grid;grid-template-columns:330px 1fr;gap:24px}
-.panel,.preview{background:white;border:1px solid #e2e8e1;border-radius:18px;padding:20px;box-shadow:0 10px 30px #153d3010}
-h1{font-size:23px;margin:0}h2{font-size:18px;margin:0 0 16px}.muted{color:#718078;font-size:13px;line-height:1.8}
-label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #d8e2da;border-radius:10px;font:inherit;background:#fcfdfb;color:#173b35}
-textarea{min-height:76px;resize:vertical}.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.theme{border:1px solid #dce5de;background:#f8faf7;border-radius:10px;padding:10px;text-align:right;cursor:pointer;font-size:12px;color:#21483f}
-.theme.active{border:2px solid var(--green);background:#eaf4ef}
-button{border:0;border-radius:11px;padding:13px 16px;font-weight:bold;font:inherit;cursor:pointer}
-.primary{background:var(--green);color:white;width:100%;margin-top:18px}.secondary{background:#edf4ef;color:var(--deep)}
-.preview{display:flex;flex-direction:column;align-items:center;gap:16px}.toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-canvas{width:min(100%,720px);height:auto;border-radius:12px;box-shadow:0 12px 38px #0c302522;background:#174d43}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-footer{text-align:center;color:#77847d;padding:0 15px 28px;font-size:12px}
-@media(max-width:850px){main{grid-template-columns:1fr;padding:14px}.panel{order:2}.preview{order:1}header{padding:18px}.brand img{width:78px}}
+:root{--deep:#123e36;--green:#26745f;--mint:#eaf3ed;--gold:#d6a15d;--paper:#f4f6f2;--ink:#173b35;--muted:#718078;--line:#dfe7df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.top{background:linear-gradient(115deg,#102f2b,#26745f);color:#fff;padding:18px 4vw;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{display:flex;align-items:center;gap:14px}.brand img{width:112px;height:54px;object-fit:contain}.brand small{display:block;color:#c7ddd2;margin-top:5px}.top-meta{font-size:12px;color:#d5e5dc}.shell{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px}.side,.panel,.workarea{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #183e3010}.side{padding:16px;height:max-content;position:sticky;top:14px}.side h3{font-size:13px;color:var(--muted);margin:4px 8px 12px}.nav{display:grid;gap:6px}.nav button{text-align:right;background:transparent;color:#486057;font-size:13px}.nav button.active{background:var(--mint);color:var(--deep)}.side-note{font-size:11px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.main{min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:2px 0 18px}.pagehead h1{font-size:24px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--green);color:#fff}.secondary{background:var(--mint);color:var(--deep)}.quiet{background:#f2f4f1;color:#53645b}.danger{background:#fff0ed;color:#a44436}.panel{padding:18px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 14px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 7px}.field input,.field textarea,.field select{width:100%;border:1px solid #d8e2da;border-radius:9px;padding:11px;background:#fcfdfb;color:var(--ink);outline-color:var(--green)}.field textarea{min-height:76px;resize:vertical}.field.full{grid-column:1/-1}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.stat strong{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.asset{border:1px solid var(--line);border-radius:13px;padding:14px}.asset-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.asset h3{font-size:14px;margin:0}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#f0f3ef;color:#53645b}.asset p{font-size:12px;color:#63736a;line-height:1.8;min-height:42px}.asset .field{margin-top:9px}.asset-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.asset-actions button{font-size:11px;padding:8px 10px}.preview-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.canvas-wrap{background:#eef2ed;border-radius:13px;padding:12px;display:flex;justify-content:center}.canvas-wrap canvas{width:min(100%,650px);height:auto;border-radius:7px;box-shadow:0 8px 25px #16392b20}.preview-controls{display:grid;gap:10px}.notice{background:#fff8eb;border:1px solid #f0dfbd;padding:12px;border-radius:10px;font-size:11px;line-height:1.8;color:#775a30}.hidden{display:none!important}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.table th{color:var(--muted);font-weight:700}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:18px;left:18px;background:#173b35;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}footer{text-align:center;padding:5px 15px 25px;color:#89958e;font-size:11px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:12px}.side{position:static}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:9px 5px}.side-note{display:none}.preview-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.top{padding:14px}.brand img{width:78px}.top-meta{display:none}.pagehead{display:block}.pagehead .actions{margin-top:12px}.grid2,.grid3,.cards{grid-template-columns:1fr}.statrow{gap:6px}.stat{padding:10px}.stat strong{font-size:18px}.panel{padding:14px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><img src="https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png" alt="شعار مسار"><div><h1>استوديو بوسترات مسار</h1><small>Masar Poster Studio · أنشئ، عدّل، وصدّر</small></div></div><span>1080 × 1080</span></header>
-<main>
-<section class="panel">
-<h2>إعداد التصميم</h2><p class="muted">اختر فكرة الحملة، عدّل النصوص، ثم أنشئ بوسترك. جميع التصاميم مربعة وجاهزة لمنصات التواصل.</p>
-<label>الفكرة / القالب</label><div class="themes" id="themes"></div>
-<label for="headline">العنوان الرئيسي</label><input id="headline" value="اليمن أقرب مما تتخيل">
-<label for="subtitle">النص المساند</label><textarea id="subtitle">اكتشف أماكن لم ترها من قبل، وخطط رحلتك القادمة مع مسار.</textarea>
-<label for="eyebrow">العبارة العلوية</label><input id="eyebrow" value="اكتشف اليمن بطريقتك">
-<label for="footerText">التذييل</label><input id="footerText" value="مسار | دليلك الرقمي لاكتشاف اليمن">
-<label for="accent">لون اللمسة</label><select id="accent"><option value="#d79a55">ذهبي رملي</option><option value="#d7e8d8">أخضر فاتح</option><option value="#ffffff">أبيض</option></select>
-<button class="primary" id="render">إنشاء / تحديث البوستر</button>
-<p class="muted">ملاحظة: الشعار الرسمي يُحمّل مباشرة من مستودع منصة مسار. احتفظ بالاتصال بالإنترنت أثناء التصدير.</p>
+<header class="top"><div class="brand"><img src="https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png" alt="شعار مسار"><div><strong>استوديو حملات مسار</strong><small>MASAR · CAMPAIGN WORKSPACE</small></div></div><div class="top-meta">منظومة تخطيط وإنتاج الأصول التسويقية</div></header>
+<div class="shell">
+<aside class="side"><h3>مساحة العمل</h3><nav class="nav">
+<button class="active" data-page="overview">نظرة عامة</button><button data-page="brief">موجز الحملة</button><button data-page="sequence">خطة المحتوى</button><button data-page="assets">الأصول الإبداعية</button><button data-page="studio">مصمم البوستر</button><button data-page="delivery">التسليم والتصدير</button>
+</nav><div class="side-note">يتم حفظ بيانات الحملة محلياً في هذا المتصفح. لا يتم إرسالها إلى خادم خارجي.</div></aside>
+<main class="main">
+<section id="page-overview" class="page">
+<div class="pagehead"><div><h1>لوحة الحملة</h1><div class="muted">أنشئ موجزاً واحداً، ثم حوّله إلى خطة محتوى ومجموعة أصول متناسقة.</div></div><div class="actions"><button class="secondary" id="loadSample">تحميل نموذج حملة</button><button class="primary" data-goto="brief">إعداد حملة</button></div></div>
+<div class="statrow"><div class="stat"><strong id="statAssets">7</strong><span>أصول في الخطة</span></div><div class="stat"><strong id="statDone">0</strong><span>أصول معتمدة</span></div><div class="stat"><strong id="statFormats">3</strong><span>مقاسات مستهدفة</span></div></div>
+<div class="panel"><h2 id="overviewName">حملة اكتشف اليمن بطريقتك</h2><p class="muted" id="overviewDesc">مساحة عمل حملة مسار التسويقية. عدّل الموجز لتوليد تسلسل رسائل ومخرجات متوافقة مع هوية المنصة.</p><div class="grid3"><div><div class="muted">الهدف</div><strong id="overviewGoal">رفع الوعي</strong></div><div><div class="muted">الجمهور</div><strong id="overviewAudience">المهتمون بالسياحة الداخلية</strong></div><div><div class="muted">الحالة</div><strong id="overviewStatus">مسودة</strong></div></div></div>
+<div class="panel"><h2>مراحل العمل المقترحة</h2><table class="table"><tbody><tr><td>01</td><td><b>الاستراتيجية</b><div class="muted">الهدف والجمهور والرسالة المحورية</div></td><td><span class="pill">ابدأ من الموجز</span></td></tr><tr><td>02</td><td><b>تسلسل المحتوى</b><div class="muted">تشويق، اكتشاف، قيمة، إثبات، دعوة للفعل</div></td><td><span class="pill">قابل للتحرير</span></td></tr><tr><td>03</td><td><b>التصميم والإنتاج</b><div class="muted">توجيه بصري ومعاينة بوستر وتصدير</div></td><td><span class="pill">تصدير PNG</span></td></tr><tr><td>04</td><td><b>مراجعة وتسليم</b><div class="muted">مراجعة النصوص والشعار والمقاسات</div></td><td><span class="pill">مراجعة بشرية</span></td></tr></tbody></table></div>
 </section>
-<section class="preview"><div class="toolbar"><div><strong>معاينة مباشرة</strong><div class="muted" id="themeName">حملة الإطلاق</div></div><div class="actions"><button class="secondary" id="random">فكرة عشوائية</button><button class="primary" style="width:auto;margin:0" id="download">تنزيل PNG</button></div></div><canvas id="poster" width="1080" height="1080"></canvas></section>
-</main>
-<footer>Masar Poster Studio · الهوية البصرية: أخضر مسار، الذهبي الرملي، ومساحات هادئة مستوحاة من اليمن.</footer>
+<section id="page-brief" class="page hidden">
+<div class="pagehead"><div><h1>موجز الحملة</h1><div class="muted">المدخل الأساسي الذي تستند إليه كل الرسائل والتصاميم.</div></div><button class="primary" id="saveBrief">حفظ الموجز</button></div>
+<div class="panel"><h2>تعريف الحملة</h2><div class="grid2">
+<div class="field"><label>اسم الحملة</label><input id="campaignName" value="اكتشف اليمن بطريقتك"></div><div class="field"><label>الهدف التسويقي</label><select id="goal"><option>رفع الوعي</option><option>زيادة الزيارات للموقع</option><option>التعريف بالمنتج</option><option>زيادة التفاعل</option><option>إطلاق ميزة جديدة</option></select></div>
+<div class="field"><label>الجمهور المستهدف</label><input id="audience" value="المهتمون بالسياحة الداخلية واكتشاف الوجهات اليمنية"></div><div class="field"><label>مرحلة الحملة</label><select id="phase"><option>إطلاق وتعريف</option><option>تشويق قبل الإطلاق</option><option>ترويج مستمر</option><option>حملة موسمية</option></select></div>
+<div class="field full"><label>الرسالة المحورية</label><textarea id="message">مسار دليلك الرقمي لاكتشاف اليمن، من أول فكرة للرحلة حتى الوصول إلى وجهتك.</textarea></div>
+<div class="field full"><label>الإجراء المطلوب من الجمهور (CTA)</label><input id="cta" value="اكتشف اليمن مع مسار"></div>
+<div class="field full"><label>حقائق أو مزايا مؤكدة يمكن ذكرها فقط</label><textarea id="proof" placeholder="أضف هنا معلومات مؤكدة عن المنتج. اترك الحقل فارغاً إن لم تتوفر.">استكشاف الوجهات اليمنية والتعرّف على المحافظات.</textarea></div>
+</div></div>
+<div class="panel"><h2>قواعد الهوية</h2><div class="grid2"><div class="field"><label>اللون الأساسي</label><input id="brandGreen" value="#174d43"></div><div class="field"><label>اللون المساند</label><input id="brandGold" value="#d6a15d"></div><div class="field full"><label>مصدر الشعار الرسمي</label><input value="مستودع masar · logo-white.png" disabled></div></div><p class="muted">لا تستبدل الشعار الرسمي بنص أو رسم بديل في ملفات التسليم النهائية. حافظ على مساحة تنفس حوله.</p></div>
+</section>
+<section id="page-sequence" class="page hidden">
+<div class="pagehead"><div><h1>خطة المحتوى</h1><div class="muted">تسلسل مقترح يربط كل منشور بهدف واضح داخل الحملة.</div></div><button class="primary" id="regenerate">إعادة توليد النصوص المقترحة</button></div><div class="panel"><div id="sequenceList" class="cards"></div></div>
+</section>
+<section id="page-assets" class="page hidden">
+<div class="pagehead"><div><h1>الأصول الإبداعية</h1><div class="muted">كل أصل له زاوية ورسالة وتوجيه فني ومقاسات تسليم.</div></div><button class="secondary" id="addAsset">إضافة أصل</button></div><div id="assetList" class="cards"></div>
+</section>
+<section id="page-studio" class="page hidden">
+<div class="pagehead"><div><h1>مصمم البوستر</h1><div class="muted">أنشئ معاينة تصميمية قابلة للتحرير والتصدير كصورة PNG.</div></div><div class="actions"><button class="secondary" id="randomIdea">فكرة تالية</button><button class="primary" id="downloadPoster">تنزيل PNG</button></div></div>
+<div class="panel preview-layout"><div class="canvas-wrap"><canvas id="poster" width="1080" height="1080"></canvas></div><div class="preview-controls">
+<div class="field"><label>القالب الإبداعي</label><select id="template"><option value="landscape">مشهد جبلي</option><option value="heritage">عمارة وتراث</option><option value="journey">مسار الرحلة</option><option value="minimal">رسالة بسيطة</option></select></div>
+<div class="field"><label>المقاس</label><select id="format"><option value="square">مربع 1080×1080</option><option value="portrait">عمودي 1080×1350</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option></select></div>
+<div class="field"><label>العبارة العلوية</label><input id="posterEyebrow" value="اكتشف اليمن بطريقتك"></div>
+<div class="field"><label>العنوان</label><textarea id="posterHeadline">اليمن أقرب مما تتخيل</textarea></div>
+<div class="field"><label>النص المساند</label><textarea id="posterSub">اكتشف أماكن وتجارب تنتظر أن تكون جزءاً من حكايتك.</textarea></div>
+<div class="field"><label>التذييل</label><input id="posterFooter" value="مسار | دليلك الرقمي لاكتشاف اليمن"></div>
+<div class="field"><label>اللون المساند</label><input type="color" id="posterAccent" value="#d6a15d"></div>
+<div class="notice">هذه أداة تركيب تصميمية Canvas وليست مولّد صور ذكاء اصطناعي. الأشكال الحالية عناصر رسومية تجريدية؛ أضف الصور الفوتوغرافية الأصلية عند تجهيز النسخة النهائية للحملة.</div>
+</div></div>
+</section>
+<section id="page-delivery" class="page hidden">
+<div class="pagehead"><div><h1>التسليم والتصدير</h1><div class="muted">صدّر ملفات الحملة وراجع العناصر قبل اعتمادها.</div></div><div class="actions"><button class="secondary" id="exportCsv">تصدير قائمة الأصول CSV</button><button class="primary" id="exportJson">تصدير ملف الحملة JSON</button></div></div>
+<div class="panel"><h2>قائمة مراجعة ما قبل النشر</h2><div id="checklist" class="grid2"></div></div>
+<div class="panel"><h2>ملفات التسليم</h2><table class="table"><thead><tr><th>الملف</th><th>الوصف</th><th>الحالة</th></tr></thead><tbody><tr><td>campaign.json</td><td>موجز الحملة والأصول وحالاتها</td><td>جاهز للتصدير</td></tr><tr><td>assets.csv</td><td>قائمة الأصول والمقاسات والرسائل</td><td>جاهز للتصدير</td></tr><tr><td>poster.png</td><td>التصميم الحالي من المصمم</td><td>عند التصدير</td></tr></tbody></table></div>
+</section>
+</main></div><footer>Masar Campaign Studio · تُحفظ البيانات على هذا الجهاز فقط · راجع جميع النصوص والادعاءات قبل النشر</footer><div class="toast" id="toast"></div>
 <script>
-const presets=[
-{name:"حملة الإطلاق",head:"اليمن أقرب مما تتخيل",sub:"اكتشف أماكن لم ترها من قبل، وخطط رحلتك القادمة مع مسار.",top:"اكتشف اليمن بطريقتك",foot:"مسار | دليلك الرقمي لاكتشاف اليمن",shape:0},
-{name:"فضول واكتشاف",head:"ماذا تخبئ لك اليمن؟",sub:"حكايات وأماكن وتجارب تنتظر أن تكتشفها.",top:"رحلتك تبدأ بسؤال",foot:"اكتشف المزيد مع مسار",shape:1},
-{name:"وجهة جديدة",head:"وجهتك القادمة لم تكتشفها بعد",sub:"افتح خريطة الاحتمالات، واختر طريقك إلى الجمال.",top:"كل طريق يحمل حكاية",foot:"مسار | اكتشف اليمن بطريقتك",shape:2},
-{name:"تنوع المحافظات",head:"22 محافظة.. عوالم لا تشبه بعضها",sub:"من الجبال إلى السواحل، لكل وجهة طابعها الخاص.",top:"تنوع يدهشك",foot:"اكتشف اليمن مع مسار",shape:3},
-{name:"حكاية رحلة",head:"كل رحلة لها حكاية",sub:"اصنع حكايتك القادمة بين تفاصيل اليمن الجميلة.",top:"ابدأ حكايتك",foot:"مسار | دليلك الرقمي",shape:4},
-{name:"قريباً",head:"قريباً.. طريقة جديدة لاكتشاف اليمن",sub:"تجربة رقمية تقرّب لك الوجهات وتلهم خطوتك التالية.",top:"استعد للاكتشاف",foot:"Masar · Coming Soon",shape:5},
-{name:"الخريطة",head:"اليمن على خريطة اكتشافك",sub:"خطط، استكشف، وانطلق إلى وجهتك بثقة.",top:"كل الوجهات في طريقك",foot:"مسار | اكتشف اليمن بطريقتك",shape:6},
-{name:"دعوة للانطلاق",head:"خلّ المغامرة تبدأ من هنا",sub:"وجهات ملهمة وتجارب أصيلة بانتظارك.",top:"حان وقت الرحلة",foot:"اكتشف اليمن مع مسار",shape:7}
+const $=id=>document.getElementById(id), storeKey='masar-campaign-studio-v2';
+const defaultAssets=[
+{stage:'تشويق',title:'اليمن أقرب مما تتخيل',copy:'هناك أماكن أقرب إلى قلبك مما تتوقع. هل أنت مستعد لاكتشافها؟',visual:'مشهد يمني واسع مع مساحة هادئة للعنوان',formats:'1:1 · 4:5 · 9:16',status:'مسودة'},
+{stage:'فضول',title:'ماذا تخبئ لك اليمن؟',copy:'حكايات ووجهات وتفاصيل تنتظر أن تكتشفها.',visual:'تفاصيل مكانية متتابعة تثير الفضول دون كشف كل المشهد',formats:'1:1 · 4:5',status:'مسودة'},
+{stage:'تنوع',title:'22 محافظة.. عوالم لا تشبه بعضها',copy:'من الجبال إلى السواحل، لكل وجهة طابعها الخاص.',visual:'كولاج متوازن لمعالم وبيئات يمنية متنوعة',formats:'1:1 · 4:5 · 9:16',status:'مسودة'},
+{stage:'قيمة',title:'كل رحلة لها حكاية',copy:'ابدأ التخطيط لرحلتك القادمة، ودع مسار يلهمك الوجهة.',visual:'لقطة إنسانية أو طريق يمني مع إحساس بالحركة',formats:'1:1 · 9:16',status:'مسودة'},
+{stage:'منتج',title:'اكتشف اليمن مع مسار',copy:'مسار، دليلك الرقمي لاكتشاف اليمن.',visual:'عرض واجهة المنتج الحقيقية بعد توفير لقطة شاشة معتمدة',formats:'1:1 · 4:5',status:'مسودة'},
+{stage:'دعوة للفعل',title:'وجهتك القادمة تبدأ من هنا',copy:'اكتشف وجهتك التالية مع مسار.',visual:'مشهد ملهم مع دعوة واضحة لاتخاذ الخطوة التالية',formats:'1:1 · 4:5 · 9:16',status:'مسودة'},
+{stage:'تذكير',title:'ما زالت هناك حكايات تنتظرك',copy:'لا تؤجل اكتشاف وجهتك القادمة.',visual:'صورة وجهة قوية مع تذكير قصير',formats:'1:1 · 9:16',status:'مسودة'}
 ];
-let selected=0;const $=id=>document.getElementById(id);const canvas=$("poster"),ctx=canvas.getContext("2d");
-function buildThemes(){ $("themes").innerHTML=presets.map((p,i)=>'<button class="theme '+(i===selected?'active':'')+'" data-i="'+i+'">'+p.name+'</button>').join("");document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>choose(+b.dataset.i));}
-function choose(i){selected=i;const p=presets[i];$("headline").value=p.head;$("subtitle").value=p.sub;$("eyebrow").value=p.top;$("footerText").value=p.foot;$("themeName").textContent=p.name;buildThemes();draw();}
-function lineWrap(text,x,y,maxWidth,lineHeight,font,color,align="right"){ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;let words=text.split(/\s+/),line="",lines=[];for(const w of words){let t=line?line+" "+w:w;if(ctx.measureText(t).width>maxWidth&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);lines.slice(0,4).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));}
-function draw(){const w=1080,h=1080,p=presets[selected],accent=$("accent").value;let g=ctx.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#123e36");g.addColorStop(.55,"#216b59");g.addColorStop(1,"#102f2b");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-ctx.globalAlpha=.13;for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(880,250,100+i*54,0,Math.PI*2);ctx.strokeStyle="#d8e9dc";ctx.lineWidth=2;ctx.stroke()}ctx.globalAlpha=1;
-ctx.fillStyle="rgba(255,255,255,.055)";ctx.beginPath();ctx.moveTo(0,770);ctx.bezierCurveTo(260,650,400,900,640,760);ctx.bezierCurveTo(820,650,950,700,1080,590);ctx.lineTo(1080,1080);ctx.lineTo(0,1080);ctx.fill();
-const gold=accent;ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(72,82);ctx.lineTo(1008,82);ctx.stroke();
-ctx.fillStyle=gold;ctx.font="bold 25px Tahoma";ctx.textAlign="right";ctx.fillText($("eyebrow").value,1000,135);
-const cx=770,cy=435;ctx.save();ctx.translate(cx,cy);
-const shapes=[
-()=>{ctx.fillStyle="#d79a55";ctx.beginPath();ctx.moveTo(-190,180);ctx.lineTo(-170,-30);ctx.lineTo(-100,-95);ctx.lineTo(-35,-35);ctx.lineTo(25,-120);ctx.lineTo(105,-40);ctx.lineTo(180,180);ctx.closePath();ctx.fill();ctx.fillStyle="#174d43";for(let x=-135;x<150;x+=65){ctx.fillRect(x,35,28,85)}},
-()=>{ctx.fillStyle="#d79a55";ctx.fillRect(-180,40,360,150);ctx.beginPath();ctx.arc(0,40,100,Math.PI,0);ctx.fill();ctx.fillStyle="#174d43";ctx.fillRect(-25,80,50,110);for(let x=-120;x<=120;x+=60){ctx.beginPath();ctx.arc(x,90,17,Math.PI,0);ctx.fill()}},
-()=>{ctx.fillStyle="#d79a55";ctx.beginPath();ctx.moveTo(-190,190);ctx.lineTo(-90,-100);ctx.lineTo(0,100);ctx.lineTo(100,-140);ctx.lineTo(190,190);ctx.fill();ctx.fillStyle="#dce9d9";ctx.beginPath();ctx.moveTo(-90,-100);ctx.lineTo(-45,30);ctx.lineTo(-90,0);ctx.fill();},
-()=>{ctx.fillStyle="#d79a55";for(let i=0;i<5;i++){ctx.fillRect(-190+i*78,10-(i%2)*40,65,190);ctx.fillStyle="#174d43";ctx.fillRect(-175+i*78,45-(i%2)*40,30,38);ctx.fillStyle="#d79a55"}},
-()=>{ctx.strokeStyle="#d79a55";ctx.lineWidth=15;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(0,0,65+i*40,.2,Math.PI*1.8);ctx.stroke()}},
-()=>{ctx.fillStyle="#d79a55";ctx.beginPath();ctx.arc(0,0,165,0,Math.PI*2);ctx.fill();ctx.fillStyle="#174d43";ctx.beginPath();ctx.arc(0,0,125,0,Math.PI*2);ctx.fill();ctx.fillStyle="#dce9d9";ctx.font="bold 90px Tahoma";ctx.textAlign="center";ctx.fillText("قريباً",0,28)},
-()=>{ctx.strokeStyle="#d79a55";ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(-160,-130);ctx.bezierCurveTo(170,-100,-170,80,160,140);ctx.stroke();ctx.fillStyle="#dce9d9";for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(-145+i*48,Math.sin(i)*100,13,0,7);ctx.fill()}},
-()=>{ctx.fillStyle="#d79a55";ctx.beginPath();ctx.arc(0,0,160,0,7);ctx.fill();ctx.strokeStyle="#174d43";ctx.lineWidth=7;for(let a=0;a<7;a++){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a*Math.PI/3)*155,Math.sin(a*Math.PI/3)*155);ctx.stroke()}}
-];shapes[p.shape]();ctx.restore();
-ctx.fillStyle="#fff";lineWrap($("headline").value,1000,650,760,92,"bold 68px Tahoma","#fff");
-lineWrap($("subtitle").value,1000,845,730,48,"28px Tahoma","#e4eee7");
-ctx.fillStyle=gold;ctx.fillRect(72,955,936,2);ctx.fillStyle="#fff";ctx.font="24px Tahoma";ctx.textAlign="right";ctx.fillText($("footerText").value,1000,1008);
-ctx.font="bold 22px Tahoma";ctx.textAlign="left";ctx.fillStyle=gold;ctx.fillText("MASAR",78,1008);
-const logo=new Image();logo.crossOrigin="anonymous";logo.onload=()=>{ctx.drawImage(logo,72,155,210,95)};logo.onerror=()=>{ctx.fillStyle="#fff";ctx.font="bold 34px Tahoma";ctx.textAlign="left";ctx.fillText("مسار",82,215)};logo.src="https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png";
-}
-$("render").onclick=draw;$("random").onclick=()=>choose(Math.floor(Math.random()*presets.length));$("download").onclick=()=>{draw();setTimeout(()=>{const a=document.createElement("a");a.download="masar-poster-"+(selected+1)+".png";a.href=canvas.toDataURL("image/png");a.click()},350)};
-["headline","subtitle","eyebrow","footerText","accent"].forEach(id=>$(id).addEventListener("input",draw));
-buildThemes();draw();
-</script>
-</body></html>
+let assets=structuredClone(defaultAssets),sequence=structuredClone(defaultAssets),approved=new Set(),campaign={};
+const fields=['campaignName','goal','audience','phase','message','cta','proof','brandGreen','brandGold'];
+function readBrief(){const o={};fields.forEach(k=>o[k]=$(k)?.value||'');return o}
+function save(){campaign=readBrief();localStorage.setItem(storeKey,JSON.stringify({campaign,assets,sequence,approved:[...approved]}));updateOverview();toast('تم حفظ الحملة على هذا الجهاز');}
+function load(){try{const d=JSON.parse(localStorage.getItem(storeKey)||'null');if(d){campaign=d.campaign||{};fields.forEach(k=>{if(campaign[k]!==undefined)$(k).value=campaign[k]});assets=d.assets||assets;sequence=d.sequence||sequence;approved=new Set(d.approved||[])}}catch(e){}updateOverview()}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function updateOverview(){$('overviewName').textContent=$('campaignName').value;$('overviewDesc').textContent=$('message').value;$('overviewGoal').textContent=$('goal').value;$('overviewAudience').textContent=$('audience').value;$('statAssets').textContent=assets.length;$('statDone').textContent=approved.size;$('overviewStatus').textContent=approved.size?'قيد المراجعة':'مسودة'}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='studio')drawPoster();if(page==='sequence')renderSequence();if(page==='assets')renderAssets();if(page==='delivery')renderChecklist()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+$('saveBrief').onclick=save;fields.forEach(k=>$(k).addEventListener('change',()=>{updateOverview();localStorage.setItem(storeKey,JSON.stringify({campaign:readBrief(),assets,sequence,approved:[...approved]}))}));
+function renderSequence(){$('sequenceList').innerHTML=sequence.map((a,i)=>'<article class="asset"><div class="asset-top"><h3>'+a.stage+'</h3><span class="pill">المرحلة '+(i+1)+'</span></div><div class="field"><label>عنوان المنشور</label><input data-seq-title="'+i+'" value="'+esc(a.title)+'"></div><div class="field"><label>النص المقترح</label><textarea data-seq-copy="'+i+'">'+esc(a.copy)+'</textarea></div><p class="muted">التوجيه الفني: '+esc(a.visual)+'</p></article>').join('');document.querySelectorAll('[data-seq-title]').forEach(x=>x.onchange=()=>{sequence[+x.dataset.seqTitle].title=x.value;saveQuiet()});document.querySelectorAll('[data-seq-copy]').forEach(x=>x.onchange=()=>{sequence[+x.dataset.seqCopy].copy=x.value;saveQuiet()})}
+function renderAssets(){$('assetList').innerHTML=assets.map((a,i)=>'<article class="asset"><div class="asset-top"><h3>'+esc(a.title)+'</h3><span class="pill">'+esc(a.stage)+'</span></div><p>'+esc(a.copy)+'</p><div class="muted">التوجيه: '+esc(a.visual)+'</div><div class="muted">المقاسات: '+esc(a.formats)+'</div><div class="asset-actions"><button class="secondary" data-approve="'+i+'">'+(approved.has(i)?'إلغاء الاعتماد':'اعتماد')+'</button><button class="quiet" data-edit="'+i+'">فتح في المصمم</button></div></article>').join('');document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{let i=+b.dataset.approve;approved.has(i)?approved.delete(i):approved.add(i);renderAssets();updateOverview();saveQuiet()});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let a=assets[+b.dataset.edit];$('posterHeadline').value=a.title;$('posterSub').value=a.copy;go('studio')})}
+function saveQuiet(){localStorage.setItem(storeKey,JSON.stringify({campaign:readBrief(),assets,sequence,approved:[...approved]}));updateOverview()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('regenerate').onclick=()=>{const m=$('message').value,c=$('cta').value,p=$('proof').value;sequence=defaultAssets.map((a,i)=>({...a,copy:i===4&&p?p:(i===5?c+' — '+m:a.copy)}));renderSequence();saveQuiet();toast('تم إنشاء مسودة تسلسل جديدة؛ راجعها وعدّلها')};
+$('addAsset').onclick=()=>{assets.push({stage:'محتوى إضافي',title:'عنوان جديد',copy:'اكتب الرسالة هنا',visual:'حدد الفكرة البصرية والصورة المطلوبة',formats:'1:1 · 4:5',status:'مسودة'});renderAssets();saveQuiet()};
+$('loadSample').onclick=()=>{assets=structuredClone(defaultAssets);sequence=structuredClone(defaultAssets);approved.clear();$('campaignName').value='اليمن أقرب مما تتخيل';$('message').value='مسار دليلك الرقمي لاكتشاف اليمن، من أول فكرة للرحلة حتى الوصول إلى وجهتك.';save();renderAssets();toast('تم تحميل نموذج الحملة')};
+function renderChecklist(){const checks=['الشعار الرسمي واضح وغير مشوه','النص العربي مدقق وخالٍ من الأخطاء','كل معلومة عن المنتج مؤكدة','الصورة المستخدمة مرخصة ومناسبة','المقاس والمنطقة الآمنة مناسبان للمنصة','تمت مراجعة النسخة النهائية بشرياً'];$('checklist').innerHTML=checks.map((s,i)=>'<label style="display:flex;gap:9px;align-items:center;font-size:12px"><input type="checkbox" style="width:auto" data-check="'+i+'"> '+s+'</label>').join('')}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('exportJson').onclick=()=>{const data={campaign:readBrief(),sequence,assets,approved:[...approved],exportedAt:new Date().toISOString(),note:'Draft campaign plan. Human review required.'};download('masar-campaign.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))};
+$('exportCsv').onclick=()=>{const rows=[['stage','title','copy','visual_direction','formats','status'],...assets.map(a=>[a.stage,a.title,a.copy,a.visual,a.formats,a.status])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('masar-campaign-assets.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))};
+const canvas=$('poster'),ctx=canvas.getContext('2d');const sizes={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],wide:[1920,1080]};
+function wrap(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='right';let words=text.split(/\s+/),line='',lines=[];for(const word of words){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);lines.slice(0,5).forEach((l,i)=>ctx.fillText(l,x,y+i*lh))}
+function drawPoster(){const [w,h]=sizes[$('format').value];canvas.width=w;canvas.height=h;const green=$('brandGreen').value||'#174d43',accent=$('posterAccent').value;let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,green);g.addColorStop(1,'#102f2b');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.globalAlpha=.1;for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(w*.78,h*.34,80+i*55,0,Math.PI*2);ctx.strokeStyle='#e6eee7';ctx.lineWidth=3;ctx.stroke()}ctx.globalAlpha=1;
+const mode=$('template').value,cx=w*.72,cy=h*.39,scale=Math.min(w,h)/1080;ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+if(mode==='landscape'){ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(-270,210);ctx.lineTo(-170,-80);ctx.lineTo(-60,90);ctx.lineTo(55,-150);ctx.lineTo(190,70);ctx.lineTo(280,210);ctx.fill()}
+if(mode==='heritage'){ctx.fillStyle=accent;ctx.fillRect(-220,15,440,190);ctx.beginPath();ctx.arc(0,15,115,Math.PI,0);ctx.fill();ctx.fillStyle=green;for(let x=-170;x<=120;x+=75)ctx.fillRect(x,65,42,140)}
+if(mode==='journey'){ctx.strokeStyle=accent;ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(-230,-130);ctx.bezierCurveTo(230,-100,-220,120,220,170);ctx.stroke();ctx.fillStyle='#fff';[-180,-30,120].forEach((x,i)=>{ctx.beginPath();ctx.arc(x,i%2?40:-70,16,0,7);ctx.fill()})}
+if(mode==='minimal'){ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,180,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,0,145,0,7);ctx.stroke()}
+ctx.restore();ctx.fillStyle=accent;ctx.fillRect(w*.07,h*.075,w*.86,3);ctx.fillStyle=accent;ctx.font='bold '+Math.round(25*scale)+'px Tahoma';ctx.textAlign='right';ctx.fillText($('posterEyebrow').value,w*.92,h*.13);
+const base=h*.59;wrap($('posterHeadline').value,w*.92,base,w*.76,Math.round(86*scale),'bold '+Math.round(68*scale)+'px Tahoma','#fff');wrap($('posterSub').value,w*.92,base+Math.round(180*scale),w*.72,Math.round(48*scale),Math.round(28*scale)+'px Tahoma','#e3eee7');
+ctx.fillStyle=accent;ctx.fillRect(w*.07,h*.9,w*.86,2);ctx.fillStyle='#fff';ctx.font=Math.round(23*scale)+'px Tahoma';ctx.textAlign='right';ctx.fillText($('posterFooter').value,w*.92,h*.945);
+const logo=new Image();logo.crossOrigin='anonymous';logo.onload=()=>{ctx.drawImage(logo,w*.07,h*.15,Math.min(w*.22,230*scale),Math.min(h*.08,95*scale))};logo.onerror=()=>{};logo.src='https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png'}
+['template','format','posterEyebrow','posterHeadline','posterSub','posterFooter','posterAccent'].forEach(id=>$(id).addEventListener('input',drawPoster));$('downloadPoster').onclick=()=>{drawPoster();setTimeout(()=>{try{canvas.toBlob(b=>b&&download('masar-poster-'+$('format').value+'.png',b))}catch(e){toast('تعذر التصدير؛ تحقق من تحميل الشعار والاتصال')}} ,500)};
+$('randomIdea').onclick=()=>{const picks=[['اليمن أقرب مما تتخيل','اكتشف أماكن وتجارب تنتظر أن تكون جزءاً من حكايتك.'],['ماذا تخبئ لك اليمن؟','حكايات ووجهات وتفاصيل تنتظر أن تكتشفها.'],['22 محافظة.. عوالم لا تشبه بعضها','من الجبال إلى السواحل، لكل وجهة طابعها الخاص.'],['كل رحلة لها حكاية','ابدأ حكايتك القادمة مع مسار.']];const p=picks[Math.floor(Math.random()*picks.length)];$('posterHeadline').value=p[0];$('posterSub').value=p[1];drawPoster()};
+load();updateOverview();renderAssets();renderSequence();drawPoster();
+</script></body></html>
