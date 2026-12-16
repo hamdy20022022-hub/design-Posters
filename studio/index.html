@@ -66,7 +66,8 @@
 <div class="field full"><label>الوصف الجاهز للمولد</label><textarea id="aiPrompt" rows="6"></textarea></div>
 </div><div class="actions" style="margin-top:12px"><button class="secondary" id="buildPrompt">تجهيز الوصف</button><button class="primary" id="copyPrompt">نسخ الوصف</button><a href="https://higgsfield.ai/" target="_blank" rel="noopener" class="secondary" style="text-decoration:none;padding:12px 15px;border-radius:10px">إنشاء الصورة في Higgsfield</a></div></div>
 <div class="notice">تنبيه تقني: هذه النسخة تربط الاستوديو بسير عمل Higgsfield عبر فتح المولد وتجهيز الوصف ونسخه. لم أضع مفتاح API داخل الموقع؛ لا يوجد اتصال API مباشر موثق ومهيأ لهذا المستودع حتى الآن. أضف مفتاحاً خادمياً فقط عند اعتماد واجهة API رسمية ومصرّح بها.</div>
-</section>\n<section id="page-delivery" class="page hidden">
+</section>
+<section id="page-delivery" class="page hidden">
 <div class="pagehead"><div><h1>التسليم والتصدير</h1><div class="muted">صدّر ملفات الحملة وراجع العناصر قبل اعتمادها.</div></div><div class="actions"><button class="secondary" id="exportCsv">تصدير قائمة الأصول CSV</button><button class="primary" id="exportJson">تصدير ملف الحملة JSON</button></div></div>
 <div class="panel"><h2>قائمة مراجعة ما قبل النشر</h2><div id="checklist" class="grid2"></div></div>
 <div class="panel"><h2>ملفات التسليم</h2><table class="table"><thead><tr><th>الملف</th><th>الوصف</th><th>الحالة</th></tr></thead><tbody><tr><td>campaign.json</td><td>موجز الحملة والأصول وحالاتها</td><td>جاهز للتصدير</td></tr><tr><td>assets.csv</td><td>قائمة الأصول والمقاسات والرسائل</td><td>جاهز للتصدير</td></tr><tr><td>poster.png</td><td>التصميم الحالي من المصمم</td><td>عند التصدير</td></tr></tbody></table></div>
@@ -123,5 +124,5 @@ function makeAIPrompt(){const p='Create a premium tourism campaign image for Mas
 $('buildPrompt').onclick=()=>{makeAIPrompt();toast('تم تجهيز وصف الصورة')};
 $('copyPrompt').onclick=()=>{const p=$('aiPrompt').value||makeAIPrompt();navigator.clipboard.writeText(p).then(()=>toast('تم نسخ الوصف')).catch(()=>{$('aiPrompt').select();toast('حدد النص وانسخه يدوياً')})};
 ['aiSubject','aiPlace','aiStyle','aiRatio','aiDetails'].forEach(id=>$(id).addEventListener('input',makeAIPrompt));
-\nload();updateOverview();renderAssets();renderSequence();drawPoster();makeAIPrompt();
+load();updateOverview();renderAssets();renderSequence();drawPoster();makeAIPrompt();
 </script></body></html>
