@@ -15,7 +15,7 @@
 <header class="top"><div class="brand"><img src="https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png" alt="شعار مسار"><div><strong>استوديو حملات مسار</strong><small>MASAR · CAMPAIGN WORKSPACE</small></div></div><div class="top-meta">منظومة تخطيط وإنتاج الأصول التسويقية</div></header>
 <div class="shell">
 <aside class="side"><h3>مساحة العمل</h3><nav class="nav">
-<button class="active" data-page="overview">نظرة عامة</button><button data-page="brief">موجز الحملة</button><button data-page="sequence">خطة المحتوى</button><button data-page="assets">الأصول الإبداعية</button><button data-page="studio">مصمم البوستر</button><button data-page="delivery">التسليم والتصدير</button>
+<button class="active" data-page="overview">نظرة عامة</button><button data-page="brief">موجز الحملة</button><button data-page="sequence">خطة المحتوى</button><button data-page="assets">الأصول الإبداعية</button><button data-page="studio">مصمم البوستر</button><button data-page="ai">مولد الصور AI</button><button data-page="delivery">التسليم والتصدير</button>
 </nav><div class="side-note">يتم حفظ بيانات الحملة محلياً في هذا المتصفح. لا يتم إرسالها إلى خادم خارجي.</div></aside>
 <main class="main">
 <section id="page-overview" class="page">
@@ -54,7 +54,19 @@
 <div class="notice">هذه أداة تركيب تصميمية Canvas وليست مولّد صور ذكاء اصطناعي. الأشكال الحالية عناصر رسومية تجريدية؛ أضف الصور الفوتوغرافية الأصلية عند تجهيز النسخة النهائية للحملة.</div>
 </div></div>
 </section>
-<section id="page-delivery" class="page hidden">
+
+<section id="page-ai" class="page hidden">
+<div class="pagehead"><div><h1>مولد الصور بالذكاء الاصطناعي</h1><div class="muted">جهّز وصفاً بصرياً متوافقاً مع هوية مسار، ثم افتح Higgsfield لإنتاج الصورة المرجعية.</div></div><a class="primary" style="text-decoration:none;padding:12px 15px;border-radius:10px" href="https://higgsfield.ai/" target="_blank" rel="noopener">فتح Higgsfield</a></div>
+<div class="panel"><h2>وصف الصورة</h2><div class="grid2">
+<div class="field"><label>موضوع الصورة</label><input id="aiSubject" value="مشهد سياحي يمني أصيل"></div>
+<div class="field"><label>النمط البصري</label><select id="aiStyle"><option>تصوير فوتوغرافي سينمائي واقعي</option><option>تصوير تحريري فاخر للسفر</option><option>كولاج سياحي فني</option><option>لقطة جوية واسعة</option></select></div>
+<div class="field"><label>الوجهة أو البيئة</label><input id="aiPlace" value="قرية يمنية جبلية ومدرجات خضراء"></div>
+<div class="field"><label>المقاس</label><select id="aiRatio"><option>1:1</option><option>4:5</option><option>9:16</option><option>16:9</option></select></div>
+<div class="field full"><label>تفاصيل إضافية</label><textarea id="aiDetails">إضاءة طبيعية ذهبية، تفاصيل معمارية يمنية أصيلة، تكوين بصري غني، مساحة هادئة في أعلى التصميم لوضع الشعار، ومساحة واضحة للنص العربي أسفل الصورة.</textarea></div>
+<div class="field full"><label>الوصف الجاهز للمولد</label><textarea id="aiPrompt" rows="6"></textarea></div>
+</div><div class="actions" style="margin-top:12px"><button class="secondary" id="buildPrompt">تجهيز الوصف</button><button class="primary" id="copyPrompt">نسخ الوصف</button><a href="https://higgsfield.ai/" target="_blank" rel="noopener" class="secondary" style="text-decoration:none;padding:12px 15px;border-radius:10px">إنشاء الصورة في Higgsfield</a></div></div>
+<div class="notice">تنبيه تقني: هذه النسخة تربط الاستوديو بسير عمل Higgsfield عبر فتح المولد وتجهيز الوصف ونسخه. لم أضع مفتاح API داخل الموقع؛ لا يوجد اتصال API مباشر موثق ومهيأ لهذا المستودع حتى الآن. أضف مفتاحاً خادمياً فقط عند اعتماد واجهة API رسمية ومصرّح بها.</div>
+</section>\n<section id="page-delivery" class="page hidden">
 <div class="pagehead"><div><h1>التسليم والتصدير</h1><div class="muted">صدّر ملفات الحملة وراجع العناصر قبل اعتمادها.</div></div><div class="actions"><button class="secondary" id="exportCsv">تصدير قائمة الأصول CSV</button><button class="primary" id="exportJson">تصدير ملف الحملة JSON</button></div></div>
 <div class="panel"><h2>قائمة مراجعة ما قبل النشر</h2><div id="checklist" class="grid2"></div></div>
 <div class="panel"><h2>ملفات التسليم</h2><table class="table"><thead><tr><th>الملف</th><th>الوصف</th><th>الحالة</th></tr></thead><tbody><tr><td>campaign.json</td><td>موجز الحملة والأصول وحالاتها</td><td>جاهز للتصدير</td></tr><tr><td>assets.csv</td><td>قائمة الأصول والمقاسات والرسائل</td><td>جاهز للتصدير</td></tr><tr><td>poster.png</td><td>التصميم الحالي من المصمم</td><td>عند التصدير</td></tr></tbody></table></div>
@@ -106,5 +118,10 @@ ctx.fillStyle=accent;ctx.fillRect(w*.07,h*.9,w*.86,2);ctx.fillStyle='#fff';ctx.f
 const logo=new Image();logo.crossOrigin='anonymous';logo.onload=()=>{ctx.drawImage(logo,w*.07,h*.15,Math.min(w*.22,230*scale),Math.min(h*.08,95*scale))};logo.onerror=()=>{};logo.src='https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png'}
 ['template','format','posterEyebrow','posterHeadline','posterSub','posterFooter','posterAccent'].forEach(id=>$(id).addEventListener('input',drawPoster));$('downloadPoster').onclick=()=>{drawPoster();setTimeout(()=>{try{canvas.toBlob(b=>b&&download('masar-poster-'+$('format').value+'.png',b))}catch(e){toast('تعذر التصدير؛ تحقق من تحميل الشعار والاتصال')}} ,500)};
 $('randomIdea').onclick=()=>{const picks=[['اليمن أقرب مما تتخيل','اكتشف أماكن وتجارب تنتظر أن تكون جزءاً من حكايتك.'],['ماذا تخبئ لك اليمن؟','حكايات ووجهات وتفاصيل تنتظر أن تكتشفها.'],['22 محافظة.. عوالم لا تشبه بعضها','من الجبال إلى السواحل، لكل وجهة طابعها الخاص.'],['كل رحلة لها حكاية','ابدأ حكايتك القادمة مع مسار.']];const p=picks[Math.floor(Math.random()*picks.length)];$('posterHeadline').value=p[0];$('posterSub').value=p[1];drawPoster()};
-load();updateOverview();renderAssets();renderSequence();drawPoster();
+
+function makeAIPrompt(){const p='Create a premium tourism campaign image for Masar, a digital guide to discovering Yemen. Subject: '+$('aiSubject').value+'. Location: '+$('aiPlace').value+'. Visual style: '+$('aiStyle').value+'. Details: '+$('aiDetails').value+'. Brand palette inspired by Masar: deep emerald green, natural green and restrained sand-gold accents. Authentic Yemeni architecture, geography and cultural details; realistic, respectful, editorial art direction; strong composition and premium advertising finish. Keep clean negative space for separately typeset Arabic headline and official logo. Do not generate any logo, watermark, lettering or fake Arabic text. Aspect ratio: '+$('aiRatio').value+'.';$('aiPrompt').value=p;return p}
+$('buildPrompt').onclick=()=>{makeAIPrompt();toast('تم تجهيز وصف الصورة')};
+$('copyPrompt').onclick=()=>{const p=$('aiPrompt').value||makeAIPrompt();navigator.clipboard.writeText(p).then(()=>toast('تم نسخ الوصف')).catch(()=>{$('aiPrompt').select();toast('حدد النص وانسخه يدوياً')})};
+['aiSubject','aiPlace','aiStyle','aiRatio','aiDetails'].forEach(id=>$(id).addEventListener('input',makeAIPrompt));
+\nload();updateOverview();renderAssets();renderSequence();drawPoster();makeAIPrompt();
 </script></body></html>
