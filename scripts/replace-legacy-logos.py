@@ -16,8 +16,8 @@ POSTERS = [
     ("مسار 4 copy.jpg", "poster-04-masar-logo.jpg", "white", (0.315, 0.020, 0.640, 0.270)),
 ]
 URLS = {
-    "white": "https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-white.png",
-    "green": "https://raw.githubusercontent.com/hamdy20022022-hub/masar/main/logo-green.png",
+    "white": "https://raw.githubusercontent.com/hamdy20022022-hub/Masar-map/main/logo-white.png",
+    "green": "https://raw.githubusercontent.com/hamdy20022022-hub/Masar-map/main/logo-green.png",
 }
 
 def get_logo(color):
