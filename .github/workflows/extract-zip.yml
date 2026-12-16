@@ -1,5 +1,6 @@
 name: Extract poster ZIP
 on:
+  workflow_dispatch:
   push:
     paths:
       - ".github/workflows/extract-zip.yml"
