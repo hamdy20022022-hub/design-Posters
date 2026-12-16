@@ -17,10 +17,12 @@
 تم تضمين مهارات مختارة من [ArnavPuri/designskills](https://github.com/ArnavPuri/designskills) تحت `skills/vendor/designskills/` مع ملف MIT الأصلي: سياق التصميم، البوستر، التصميم الرسومي، توليد الصور، الطباعة، التكوين، النقد البصري ومعالجة الصور. قواعد Masar الخاصة تتقدم على الأمثلة العامة.
 
 ## التشغيل والنشر
-- افتح `studio/index.html` للنسخة الثابتة ومحرر Canvas.
-- GitHub Pages يخدم الواجهة الثابتة فقط ولا يشغّل `api/`.
-- لتفعيل التوليد المباشر، انشر المستودع على Vercel أو استضافة Serverless متوافقة، ثم أضف `HF_CREDENTIALS` كسِرّ خادمي. لا تضع المفتاح في ملفات المتصفح.
-- اشتراك Higgsfield على الموقع ورصيد Higgsfield API منفصلان؛ راجع الأسعار قبل التوليد.
+- [افتح الاستوديو على Vercel](https://masar-poster-studio.vercel.app/).
+- [افتح نسخة GitHub Pages](https://hamdy20022022-hub.github.io/design-Posters/).
+- مشروع Vercel المرتبط بالمستودع: `masar-poster-studio`، والنشر التلقائي من `main`.
+- لتفعيل التوليد المباشر، أضف `HF_CREDENTIALS` في Vercel → Project Settings → Environment Variables لبيئات Production وPreview وDevelopment. لا تضع المفتاح في ملفات المتصفح ولا ترسله في المحادثة.
+- إنشاء مفتاح API وتمويل رصيده يتم من [Open Higgsfield](https://open.higgsfield.ai/). اشتراك Higgsfield على الموقع ورصيد Higgsfield API منفصلان؛ راجع الأسعار قبل التوليد.
+- GitHub Pages يخدم الواجهة الثابتة فقط ولا يشغّل `api/`؛ استخدم رابط Vercel لتفعيل المولد المباشر.
 
 ## حماية الأصول
 لا تستبدل ملفات `مجلد جديد/` الأصلية. المخرجات الجديدة تحفظ في مجلد حملة منفصل، وتظل مسودات حتى الاعتماد البشري.
