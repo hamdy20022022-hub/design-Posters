@@ -1,0 +1,14 @@
+{
+  "id": "/studio/",
+  "name": "Masar Poster Studio",
+  "short_name": "Masar Studio",
+  "description": "مصمم بوسترات مسار يعمل دون اتصال بالإنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/studio/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#123e36",
+  "icons": [{"src":"/app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
