@@ -69,6 +69,8 @@ if manifest_path.exists():
         poster_exports = manifest.get("poster_exports", [])
         if len(poster_exports) != 9:
             errors.append("Manifest must list all nine poster format exports")
+        if not manifest.get("png_export", {}).get("available"):
+            errors.append("Manifest must describe browser PNG export availability")
         for item in backgrounds + poster_exports:
             file_path = item.get("file")
             if file_path and not (ROOT / file_path).is_file():
