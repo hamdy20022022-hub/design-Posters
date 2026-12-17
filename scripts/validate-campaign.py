@@ -87,7 +87,7 @@ if csv_path.exists():
     except Exception as exc:
         errors.append(f"Invalid content plan CSV: {exc}")
 
-for page_path in ("campaign/index.html", "studio/index.html"):
+for page_path in ("campaign/index.html", "campaign/posters/index.html", "studio/index.html"):
     page_file = require(page_path)
     if not page_file.exists():
         continue
@@ -102,6 +102,10 @@ for page_path in ("campaign/index.html", "studio/index.html"):
             missing = sorted(required_ids - set(parser.ids))
             if missing:
                 errors.append("Campaign workspace missing controls: " + ", ".join(missing))
+        if page_path == "campaign/posters/index.html":
+            gallery_html = page_file.read_text(encoding="utf-8")
+            if gallery_html.count("data-svg=") != 9:
+                errors.append("Poster gallery must expose nine PNG export controls")
         if shutil.which("node"):
             with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
                 tmp.write("\n".join(parser.scripts))
