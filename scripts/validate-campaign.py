@@ -77,17 +77,21 @@ if csv_path.exists():
     except Exception as exc:
         errors.append(f"Invalid content plan CSV: {exc}")
 
-if html_path.exists():
+for page_path in ("campaign/index.html", "studio/index.html"):
+    page_file = require(page_path)
+    if not page_file.exists():
+        continue
     parser = PageParser()
     try:
-        parser.feed(html_path.read_text(encoding="utf-8"))
+        parser.feed(page_file.read_text(encoding="utf-8"))
         duplicates = sorted({x for x in parser.ids if parser.ids.count(x) > 1})
         if duplicates:
-            errors.append("Duplicate HTML ids: " + ", ".join(duplicates))
-        required_ids = {"planList", "deliveryChecklist", "exportJson", "exportPlan", "exportPlanDelivery"}
-        missing = sorted(required_ids - set(parser.ids))
-        if missing:
-            errors.append("Campaign workspace missing controls: " + ", ".join(missing))
+            errors.append(f"Duplicate HTML ids in {page_path}: " + ", ".join(duplicates))
+        if page_path == "campaign/index.html":
+            required_ids = {"planList", "deliveryChecklist", "exportJson", "exportPlan", "exportPlanDelivery"}
+            missing = sorted(required_ids - set(parser.ids))
+            if missing:
+                errors.append("Campaign workspace missing controls: " + ", ".join(missing))
         if shutil.which("node"):
             with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
                 tmp.write("\n".join(parser.scripts))
@@ -95,9 +99,9 @@ if html_path.exists():
             result = subprocess.run(["node", "--check", js_path], capture_output=True, text=True)
             Path(js_path).unlink(missing_ok=True)
             if result.returncode:
-                errors.append("Campaign JavaScript syntax error: " + (result.stderr.strip() or result.stdout.strip()))
+                errors.append(f"JavaScript syntax error in {page_path}: " + (result.stderr.strip() or result.stdout.strip()))
     except Exception as exc:
-        errors.append(f"Could not parse campaign workspace HTML: {exc}")
+        errors.append(f"Could not parse {page_path}: {exc}")
 
 poster_files = [
     "01-road.svg", "02-gateway.svg", "03-globe.svg",
