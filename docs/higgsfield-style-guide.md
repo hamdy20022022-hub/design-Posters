@@ -6,17 +6,11 @@
 
 ## 1. Source-of-truth hierarchy
 
-Use these references together; they serve different jobs:
+**The canonical visual reference set is exactly the eight Masar poster artworks whose images were generated with Higgsfield.** These eight poster images — not the four older original/source posters and not the separate four PNG images previously mentioned in this guide — define the campaign's visual style. Do not substitute, blend, or rank those excluded groups as the primary style reference.
 
-1. **Primary AI-image style references:** the four Higgsfield-generated PNG assets at the repository root:
-   - `hf_20261217_091319_706cb6e9228df589a48c05948dd8d78a6c1095271f9587fddde9e7223a8ef7d1_0e42e746-0433-4db6-9943-45324b496848.png`
-   - `hf_20261217_092017_7912206f994d0fd407f75e0d1892b650cd6294fc4e1eeee1d855be92e4f07506_ad2c273c-9253-49ff-9a10-a9c6cb46d806.png`
-   - `hf_20261217_092424_95d61424478cabf05256ef40a898123214a20a9492eb11002498eb1e1eed13a6_7591f5ae-9402-42d0-bd96-23453f06c590.png`
-   - `hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png`
-2. **Primary finished-poster layout references:** the four untouched original JPGs in `مجلد جديد/`. They define brand hierarchy, typography, logo placement, footer, and poster composition.
-3. **Existing campaign implementations:** `campaign/posters/` and `backgrounds/`. These are working compositions/assets, not permission to drift from the references.
+The repository paths for the eight approved Higgsfield poster artworks must be explicitly mapped in the campaign asset index before anyone performs reference-guided generation. Until that mapping is complete, do not assume that similarly named root-level files are members of the eight-image set. The earlier four `hf_20261217_...` PNGs are **not** the canonical eight and must not be used as their replacement.
 
-If there is any conflict: preserve the brand/layout rules from the original posters, and match the visual treatment, image mood, rendering quality, and art direction of the four Higgsfield PNG references for newly generated image layers. Never treat an older generic tourism look as the source of truth.
+The four original/source posters remain secondary brand-layout material only where necessary to preserve official logo, Arabic copy hierarchy, and footer behavior; they are not the style reference.
 
 ## 2. Style lock — what every new image must feel like
 
@@ -63,7 +57,7 @@ Replace only the bracketed brief-specific fields. Keep the style paragraph stabl
 
 ## 6. Consistency checklist (must pass before accepting an image)
 
-- [ ] Visually compared with all four Higgsfield PNG reference assets.
+- [ ] Visually compared with all eight approved Higgsfield poster assets.
 - [ ] Same campaign-level lighting, grade, realism, contrast, texture and finish.
 - [ ] Emerald/leaf-green and white world remains compatible with the Masar poster system.
 - [ ] One clear focal idea; no generic tourism stock aesthetic.
