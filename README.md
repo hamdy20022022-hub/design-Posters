@@ -24,5 +24,14 @@
 - إنشاء مفتاح API وتمويل رصيده يتم من [Open Higgsfield](https://open.higgsfield.ai/). اشتراك Higgsfield على الموقع ورصيد Higgsfield API منفصلان؛ راجع الأسعار قبل التوليد.
 - GitHub Pages يخدم الواجهة الثابتة فقط ولا يشغّل `api/`؛ استخدم رابط Vercel لتفعيل المولد المباشر.
 
+## النشر على Netlify
+- إعداد Netlify محفوظ في `netlify.toml`: مجلد النشر هو جذر المستودع، ودوال الخادم في `netlify/functions/`.
+- تم تجهيز محول `netlify/functions/generate-image.js` لربط واجهة `/api/generate-image` الحالية بدالة Netlify، مع إبقاء مفتاح Higgsfield على الخادم فقط.
+- اربط مستودع GitHub `hamdy20022022-hub/design-Posters` في Netlify، واختر فرع `masar/four-image-poster-production` كفرع النشر مؤقتاً حتى مراجعة ودمج طلب التغيير.
+- اترك Build command فارغاً، وPublish directory = `.`، وFunctions directory = `netlify/functions` (أو اترك Netlify يقرأها من `netlify.toml`).
+- أضف متغير البيئة `HF_CREDENTIALS` في Site configuration → Environment variables إذا أردت تشغيل مولد Higgsfield. لا تضع المفتاح في GitHub أو كود المتصفح.
+- بعد أول نشر، اختبر الصفحة الرئيسية ومصمم البوستر، ثم اختبر `/.netlify/functions/generate-image?health=1` للتأكد من استجابة الدالة. وجود متغير Higgsfield لا يعني أن رصيد API متاح؛ يلزم رصيد مستقل لدى المزود.
+- لم يتم إنشاء موقع Netlify أو ربط حسابك من هنا؛ هذه الملفات تجهز المستودع للنشر بمجرد ربطه بحساب Netlify.
+
 ## حماية الأصول
 لا تستبدل ملفات `مجلد جديد/` الأصلية. المخرجات الجديدة تحفظ في مجلد حملة منفصل، وتظل مسودات حتى الاعتماد البشري.
