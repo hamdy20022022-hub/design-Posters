@@ -16,7 +16,7 @@
 <header class="top"><div class="brand"><img src="../campaign-ready/official-logo-white.png" alt="شعار مسار"><div><strong>استوديو حملات مسار</strong><small>MASAR · CAMPAIGN WORKSPACE</small></div></div><div class="top-meta">منظومة تخطيط وإنتاج الأصول التسويقية</div></header>
 <div class="shell">
 <aside class="side"><h3>مساحة العمل</h3><nav class="nav">
-<button class="active" data-page="overview">نظرة عامة</button><button data-page="brief">موجز الحملة</button><button data-page="sequence">خطة المحتوى</button><button data-page="assets">الأصول الإبداعية</button><button data-page="studio">مصمم البوستر</button><button data-page="ai">مولد الصور AI</button><button data-page="delivery">التسليم والتصدير</button>
+<button class="active" data-page="overview">نظرة عامة</button><button data-page="brief">موجز الحملة</button><button data-page="sequence">خطة المحتوى</button><button data-page="assets">مكتبة البوسترات</button><button data-page="studio">مصمم البوستر</button><button data-page="ai">مولد الصور AI</button><button data-page="delivery">التسليم والتصدير</button>
 </nav><div class="side-note">يتم حفظ بيانات الحملة محلياً في هذا المتصفح. لا يتم إرسالها إلى خادم خارجي.</div></aside>
 <main class="main">
 <section id="page-overview" class="page">
@@ -164,7 +164,7 @@ const posterLibraryVisuals={
  upload16:'الخيوط الذهبية المتلاقية تبقى ظاهرة؛ يوضع العنوان في المساحة السفلية الهادئة، والعبارة المساندة تحته، مع إبقاء نقطة التلاقي مكشوفة.',
  upload17:'الإحداثية المضيئة هي نقطة التركيز الوحيدة؛ لا نضيف علامات أخرى، ونضع العنوان أسفل النقطة والعبارة تحته مع الشعار أعلى والتذييل أسفل.'
 };
-const posterLibraryEntries=Object.keys(posterBackgrounds).filter(key=>/^upload\\d+$/.test(key)).map((key,index)=>{
+const posterLibraryEntries=Object.keys(posterBackgrounds).filter(key=>/^upload\d+$/.test(key)).map((key,index)=>{
  const item=posterBackgrounds[key];
  return {id:key,posterKey:key,stage:key==='upload13'||key==='upload14'||key==='upload15'||key==='upload16'||key==='upload17'?'التشويق قبل الإعلان':'حملة مسار — أصول الصور الجديدة',title:item.headline,copy:item.sub,visual:posterLibraryVisuals[key]||'الصورة خلفية رئيسية؛ الشعار أعلى التصميم، والعنوان والعبارة المساندة في المنطقة السفلية، والتذييل في أسفل التصميم.',formats:'4:5 · 1:1 · 9:16',status:'جاهز للتصميم'};
 });
@@ -230,11 +230,11 @@ function drawPoster(){
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;limitHeadline();drawPoster()}
 $('template').addEventListener('change',()=>{selectCampaignBackground();renderNewBackgroundGallery()});
 $('posterImageStatus').textContent='الصور السابقة والجديدة متاحة للاختيار. اختر صورة من معرض الصور الجديدة أو من القائمة.';
-function renderNewBackgroundGallery(){const gallery=$('newBackgroundGallery');if(!gallery)return;const keys=Object.keys(posterBackgrounds).filter(key=>/^upload\\d+$/.test(key)).sort((a,b)=>Number(a.replace('upload',''))-Number(b.replace('upload','')));gallery.innerHTML=keys.map((key,i)=>{const item=posterBackgrounds[key];return '<button type="button" data-template="'+key+'" class="'+($('template').value===key?'active':'')+'"><img src="'+esc(item.src)+'" alt="'+esc(item.headline)+'" loading="lazy"><span>'+(i+12)+' · '+esc(item.headline)+'</span></button>'}).join('');gallery.querySelectorAll('button[data-template]').forEach(button=>button.addEventListener('click',()=>{$('template').value=button.dataset.template;selectCampaignBackground();renderNewBackgroundGallery()}))}
+function renderNewBackgroundGallery(){const gallery=$('newBackgroundGallery');if(!gallery)return;const keys=Object.keys(posterBackgrounds).filter(key=>/^upload\d+$/.test(key)).sort((a,b)=>Number(a.replace('upload',''))-Number(b.replace('upload','')));gallery.innerHTML=keys.map((key,i)=>{const item=posterBackgrounds[key];return '<button type="button" data-template="'+key+'" class="'+($('template').value===key?'active':'')+'"><img src="'+esc(item.src)+'" alt="'+esc(item.headline)+'" loading="lazy"><span>'+(i+12)+' · '+esc(item.headline)+'</span></button>'}).join('');gallery.querySelectorAll('button[data-template]').forEach(button=>button.addEventListener('click',()=>{$('template').value=button.dataset.template;selectCampaignBackground();renderNewBackgroundGallery()}))}
 populatePosterTemplateOptions();syncPosterLibraryAssets();renderNewBackgroundGallery();
 function wrapCenter(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';ctx.direction='rtl';const words=String(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,x,y+i*lh))}
 
-function limitHeadline(){const el=$('posterHeadline');const words=el.value.trim().split(/\s+/).filter(Boolean);if(words.length>6)el.value=words.slice(0,6).join(' ');$('headlineCount').textContent=el.value.trim()?el.value.trim().split(/\s+/).filter(Boolean).length+' / 6 كلمات':'حتى 6 كلمات'}
+function limitHeadline(){const el=$('posterHeadline');const words=el.value.trim().split(/\s+/).filter(Boolean);if(words.length>9)el.value=words.slice(0,9).join(' ');$('headlineCount').textContent=el.value.trim()?el.value.trim().split(/\s+/).filter(Boolean).length+' / 9 كلمات':'حتى 9 كلمات'}
 ['format','posterEyebrow','posterSub','posterFooter'].forEach(id=>$(id).addEventListener('input',drawPoster));$('posterHeadline').addEventListener('input',()=>{limitHeadline();drawPoster()});$('downloadPoster').onclick=()=>{drawPoster();setTimeout(()=>{try{canvas.toBlob(b=>b&&download('masar-poster-'+$('format').value+'.png',b))}catch(e){toast('تعذر التصدير؛ تحقق من تحميل الشعار والاتصال')}} ,500)};
 async function exportCampaignPack(){
  const btn=$('downloadCampaignPack'),original={template:$('template').value,headline:$('posterHeadline').value,sub:$('posterSub').value,eyebrow:$('posterEyebrow').value,format:$('format').value};
