@@ -66,5 +66,72 @@
     "dimensions": false,
     "claims": false,
     "contrast": false
-  }
+  },
+  "background_assets": [
+    {
+      "id": "road",
+      "name": "طريق الحكاية",
+      "file": "backgrounds/teaser-road.png",
+      "status": "approved"
+    },
+    {
+      "id": "gateway",
+      "name": "بوابة الاكتشاف",
+      "file": "backgrounds/teaser-gateway.png",
+      "status": "approved"
+    },
+    {
+      "id": "globe",
+      "name": "عالم المسارات",
+      "file": "backgrounds/teaser-globe.png",
+      "status": "approved"
+    }
+  ],
+  "poster_exports": [
+    {
+      "asset": "road",
+      "format": "4:5",
+      "file": "campaign/posters/01-road.svg"
+    },
+    {
+      "asset": "road",
+      "format": "1:1",
+      "file": "campaign/posters/road-square.svg"
+    },
+    {
+      "asset": "road",
+      "format": "9:16",
+      "file": "campaign/posters/road-story.svg"
+    },
+    {
+      "asset": "gateway",
+      "format": "4:5",
+      "file": "campaign/posters/02-gateway.svg"
+    },
+    {
+      "asset": "gateway",
+      "format": "1:1",
+      "file": "campaign/posters/gateway-square.svg"
+    },
+    {
+      "asset": "gateway",
+      "format": "9:16",
+      "file": "campaign/posters/gateway-story.svg"
+    },
+    {
+      "asset": "globe",
+      "format": "4:5",
+      "file": "campaign/posters/03-globe.svg"
+    },
+    {
+      "asset": "globe",
+      "format": "1:1",
+      "file": "campaign/posters/globe-square.svg"
+    },
+    {
+      "asset": "globe",
+      "format": "9:16",
+      "file": "campaign/posters/globe-story.svg"
+    }
+  ]
 }
