@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "masar-launch-2026",
+  "name": "إطلاق مسار — وجهتك لم تُكتشف بعد",
+  "status": "needs-approval",
+  "objective": "رفع الوعي بمنصة مسار وخلق فضول تدريجي حول تجربة اكتشاف الوجهات اليمنية",
+  "audience": "المهتمون بالسياحة الداخلية والباحثون عن وجهات وتجارب داخل اليمن",
+  "creative_platform": "وجهتك لم تُكتشف بعد",
+  "channels": [
+    "منشورات التواصل الاجتماعي",
+    "القصص التفاعلية"
+  ],
+  "launch_date": null,
+  "approval_note": "لم يتم تأكيد موعد الإطلاق أو موافقة صاحب الحملة؛ لا تنشر مواد الكشف قبل الاعتماد.",
+  "assets": [
+    {
+      "id": "teaser-01-road",
+      "format": "4:5",
+      "headline": "أين تبدأ الحكاية؟",
+      "copy": "بعض الرحلات تبدأ بسؤال بسيط: إلى أين؟ هناك تجربة جديدة تقترب لتمنح اكتشاف وجهتك القادمة مساحة أوسع. ترقّبوا مسار.",
+      "visual_direction": "طريق مضاء بين تضاريس جبلية يمنية؛ الشعار الرسمي والعنوان كطبقات منفصلة.",
+      "source_file": "backgrounds/teaser-road.png",
+      "export_file": "campaign/posters/01-road.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-02-gateway",
+      "format": "4:5",
+      "headline": "ما وراء المسار؟",
+      "copy": "كم مكاناً جميلاً ما زال ينتظر أن تكتشفه؟ نقترب بتجربة جديدة تحتفي بفضولك نحو وجهات اليمن. أخبرنا: أي وجهة تتمنى زيارتها؟",
+      "visual_direction": "بوابة زمردية تطل على وادٍ يمني؛ سؤال يفتح باب التفاعل.",
+      "source_file": "backgrounds/teaser-gateway.png",
+      "export_file": "campaign/posters/02-gateway.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-03-globe",
+      "format": "4:5",
+      "headline": "وجهتك لم تُكتشف بعد",
+      "copy": "وجهات كثيرة، وحكايات أكثر. مسار يقترب… لتبدأ حكاية اكتشاف جديدة. هل أنت مستعد؟",
+      "visual_direction": "كرة زجاجية زمردية بتضاريس ومسارات؛ تمهيد بصري للكشف.",
+      "source_file": "backgrounds/teaser-globe.png",
+      "export_file": "campaign/posters/03-globe.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "reveal-04",
+      "format": "4:5",
+      "headline": "اكتشف مسار",
+      "copy": "حان وقت بداية حكاية جديدة. تعرّف على مسار، المنصة الرقمية لاكتشاف الوجهات اليمنية. ابدأ من الموقع واستكشف التجربة.",
+      "visual_direction": "إعادة استخدام اتجاه الكرة الزجاجية بعد التأكد من جاهزية الموقع وإضافة رابط الإطلاق.",
+      "source_file": "backgrounds/teaser-globe.png",
+      "export_file": "campaign/posters/03-globe.svg",
+      "status": "planned"
+    }
+  ],
+  "formats": [
+    "4:5",
+    "1:1",
+    "9:16"
+  ],
+  "qa": {
+    "brand": false,
+    "logo": false,
+    "arabic": false,
+    "dimensions": false,
+    "claims": false,
+    "contrast": false
+  }
+}
