@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
 <title id="title">منارة الاكتشاف — مسار</title><desc id="desc">اكتشافك القادم يبدأ من هنا. مع مسار، لكل وجهة حكاية.</desc>
 <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#042b22" stop-opacity=".62"/><stop offset=".34" stop-color="#042b22" stop-opacity="0"/><stop offset=".58" stop-color="#042b22" stop-opacity=".22"/><stop offset="1" stop-color="#03251d" stop-opacity=".88"/></linearGradient></defs>
-<image xlink:href="../../backgrounds/lighthouse-discovery.png" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+<image xlink:href="https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/backgrounds/lighthouse-discovery.png" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
 <rect width="1080" height="1350" fill="url(#shade)"/>
-<image xlink:href="../../campaign-ready/official-logo-white.png" x="425" y="66" width="230" height="95" preserveAspectRatio="xMidYMid meet"/>
+<image xlink:href="https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/campaign-ready/official-logo-white.png" x="425" y="66" width="230" height="95" preserveAspectRatio="xMidYMid meet"/>
 <g font-family="'Readex Pro',Tahoma,sans-serif" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" fill="#fff">
 <text x="540" y="870" font-size="72" font-weight="800">اكتشافك القادم</text>
 <text x="540" y="955" font-size="72" font-weight="800">يبدأ من هنا</text>
