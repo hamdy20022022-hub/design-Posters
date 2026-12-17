@@ -14,7 +14,7 @@ Never modify either reference set.
 Promote the upcoming Masar platform before public website launch. Create curiosity, questions, anticipation and a gradual product reveal. Do not produce generic landscape, heritage or destination showcase campaigns.
 
 ## Locked visual language
-New generated image layers must match the four Higgsfield references in lighting, color grading, contrast, realism, texture, depth, camera language and finish. Finished posters must retain the original Masar system: emerald/leaf-green and white palette, centered official white logo, bold centered Readex Pro Arabic headline, smaller support copy, restrained white map/route/pin motifs, composition devices from the originals, and centered website pill between white footer rules. No decorative frame, generated Arabic text or generated logo.
+New generated image layers must match the eight approved Higgsfield poster references in lighting, color grading, contrast, realism, texture, depth, camera language and finish. Finished posters must retain the original Masar system: emerald/leaf-green and white palette, centered official white logo, bold centered Readex Pro Arabic headline, smaller support copy, restrained white map/route/pin motifs, composition devices from the originals, and centered website pill between white footer rules. No decorative frame, generated Arabic text or generated logo.
 
 ## Production workflow
 1. Inspect all four Higgsfield PNG references and all four original poster references.
