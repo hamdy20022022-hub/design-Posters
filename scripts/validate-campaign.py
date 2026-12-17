@@ -55,8 +55,8 @@ if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if manifest.get("campaign_id") != "masar-launch-2026":
             errors.append("Unexpected campaign_id in manifest")
-        if len(manifest.get("assets", [])) != 4:
-            errors.append("Manifest must contain four campaign assets")
+        if len(manifest.get("assets", [])) != 7:
+            errors.append("Manifest must contain seven campaign assets (six teasers plus reveal)")
         if manifest.get("status") != "needs-approval":
             errors.append("Manifest must remain needs-approval until owner sign-off")
         for item in manifest.get("assets", []):
@@ -67,8 +67,8 @@ if manifest_path.exists():
         if len(backgrounds) != 3 or any(item.get("status") != "approved" for item in backgrounds):
             errors.append("Manifest must record all three approved campaign backgrounds")
         poster_exports = manifest.get("poster_exports", [])
-        if len(poster_exports) != 9:
-            errors.append("Manifest must list all nine poster format exports")
+        if len(poster_exports) != 18:
+            errors.append("Manifest must list all eighteen poster format exports")
         if not manifest.get("png_export", {}).get("available"):
             errors.append("Manifest must describe browser PNG export availability")
         for item in backgrounds + poster_exports:
@@ -82,8 +82,8 @@ if csv_path.exists():
     try:
         with csv_path.open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.reader(stream))
-        if len(rows) != 5:
-            errors.append(f"Content CSV expected header + 4 posts; found {len(rows)} rows")
+        if len(rows) != 7:
+            errors.append(f"Content CSV expected header + 6 teaser posts; found {len(rows)} rows")
         if rows and len(rows[0]) < 8:
             errors.append("Content CSV is missing expected columns")
     except Exception as exc:
@@ -106,8 +106,8 @@ for page_path in ("campaign/index.html", "campaign/posters/index.html", "studio/
                 errors.append("Campaign workspace missing controls: " + ", ".join(missing))
         if page_path == "campaign/posters/index.html":
             gallery_html = page_file.read_text(encoding="utf-8")
-            if gallery_html.count("data-svg=") != 9:
-                errors.append("Poster gallery must expose nine PNG export controls")
+            if gallery_html.count("data-svg=") != 18:
+                errors.append("Poster gallery must expose eighteen PNG export controls")
         if shutil.which("node"):
             with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
                 tmp.write("\n".join(parser.scripts))
@@ -123,6 +123,9 @@ poster_files = [
     "01-road.svg", "02-gateway.svg", "03-globe.svg",
     "road-square.svg", "gateway-square.svg", "globe-square.svg",
     "road-story.svg", "gateway-story.svg", "globe-story.svg",
+    "04-phone.svg", "05-discover.svg", "06-route.svg",
+    "04-phone-square.svg", "05-discover-square.svg", "06-route-square.svg",
+    "04-phone-story.svg", "05-discover-story.svg", "06-route-story.svg",
 ]
 for name in poster_files:
     rel = f"campaign/posters/{name}"
@@ -149,4 +152,4 @@ if errors:
     for error in errors:
         print(" - " + error)
     raise SystemExit(1)
-print("Masar campaign validation passed: manifest, CSV, workspace, 3 backgrounds, logo and 9 SVG poster files.")
+print("Masar campaign validation passed: manifest, CSV, workspace, 3 backgrounds, logo and 18 SVG poster exports across six campaign concepts.")
