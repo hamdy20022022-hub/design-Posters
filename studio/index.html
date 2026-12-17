@@ -43,15 +43,15 @@
 <div class="pagehead"><div><h1>الأصول الإبداعية</h1><div class="muted">كل أصل له زاوية ورسالة وتوجيه فني ومقاسات تسليم.</div></div><button class="secondary" id="addAsset">إضافة أصل</button></div><div id="assetList" class="cards"></div>
 </section>
 <section id="page-studio" class="page hidden">
-<div class="pagehead"><div><h1>مصمم بوسترات مسار</h1><div class="muted">تركيب برمجي قابل للتحرير مستند إلى الصور الست المعتمدة داخل backgrounds فقط، دون إطارات.</div></div><div class="actions"><button class="secondary" id="randomIdea">فكرة تشويقية</button><button class="secondary" id="downloadCampaignPack">تصدير البوسترات الستة ZIP</button><button class="primary" id="downloadPoster">تنزيل PNG</button></div></div>
+<div class="pagehead"><div><h1>مصمم بوسترات مسار</h1><div class="muted">تركيب قابل للتحرير يضم الخلفيات الست المعتمدة وأربع صور Higgsfield المضافة حديثاً كمسودات إضافية، دون إطارات.</div></div><div class="actions"><button class="secondary" id="randomIdea">فكرة تشويقية</button><button class="secondary" id="downloadCampaignPack">تصدير البوسترات الستة ZIP</button><button class="primary" id="downloadPoster">تنزيل PNG</button></div></div>
 <div class="panel preview-layout"><div class="canvas-wrap"><canvas id="poster" width="1080" height="1350"></canvas></div><div class="preview-controls">
-<div class="field"><label>خلفية الحملة</label><select id="template"><option value="hf1">01 — بوابة التشويق</option><option value="hf2">02 — الكرة الأرضية</option><option value="hf3">03 — الطريق</option><option value="hf4">04 — البوصلة</option><option value="hf5">05 — عالم الاكتشاف</option><option value="hf6">06 — المنارة</option></select></div>
+<div class="field"><label>خلفية الحملة</label><select id="template"><option value="hf1">01 — بوابة التشويق</option><option value="hf2">02 — الكرة الأرضية</option><option value="hf3">03 — الطريق</option><option value="hf4">04 — البوصلة</option><option value="hf5">05 — عالم الاكتشاف</option><option value="hf6">06 — المنارة</option><option value="new1">إضافة جديدة 01 — تشويق</option><option value="new2">إضافة جديدة 02 — فضول</option><option value="new3">إضافة جديدة 03 — اقتراب</option><option value="new4">إضافة جديدة 04 — اكتشاف</option></select></div>
 <div class="field"><label>المقاس</label><select id="format"><option value="portrait" selected>عمودي 1080×1350 — منشور إعلاني</option><option value="square">مربع 1080×1080</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option></select></div>
 <div class="field"><label>العبارة العلوية</label><input id="posterEyebrow" value="تجربة جديدة لاكتشاف الوجهات اليمنية"></div>
 <div class="field"><label>العنوان</label><textarea id="posterHeadline" maxlength="90">أين تبدأ الحكاية</textarea><div class="muted" id="headlineCount">حتى 6 كلمات</div></div>
 <div class="field"><label>النص المساند</label><textarea id="posterSub" placeholder="رسالة قصيرة توضح الإعلان">وجهتك القادمة أقرب مما تتخيل</textarea></div>
 <div class="field"><label>التذييل</label><input id="posterFooter" value="masar-ym.vercel.app"></div>
-<div class="field"><label>حالة الخلفيات</label><div class="muted" id="posterImageStatus">يتم تحميل الصور الست المعتمدة من مجلد backgrounds.</div></div>
+<div class="field"><label>حالة الخلفيات</label><div class="muted" id="posterImageStatus">يتم تحميل الخلفيات الست المعتمدة وأربع إضافات جديدة من جذر المستودع.</div></div>
 <div class="notice">يعتمد المصمم حصرياً على الصور الست المعتمدة داخل backgrounds؛ لا تُحمّل أي صور بديلة أو قديمة. العنوان العربي والشعار الرسمي والتذييل طبقات مستقلة قابلة للتعديل، دون إطارات.</div>
 </div></div>
 </section>
@@ -97,7 +97,7 @@ function save(){campaign=readBrief();localStorage.setItem(storeKey,JSON.stringif
 function load(){try{const d=JSON.parse(localStorage.getItem(storeKey)||'null');if(d){campaign=d.campaign||{};fields.forEach(k=>{if(campaign[k]!==undefined)$(k).value=campaign[k]});assets=d.assets||assets;sequence=d.sequence||sequence;approved=new Set(d.approved||[])}}catch(e){}updateOverview()}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function updateOverview(){$('overviewName').textContent=$('campaignName').value;$('overviewDesc').textContent=$('message').value;$('overviewGoal').textContent=$('goal').value;$('overviewAudience').textContent=$('audience').value;$('statAssets').textContent=assets.length;$('statDone').textContent=approved.size;$('overviewStatus').textContent=approved.size?'قيد المراجعة':'مسودة'}
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='studio'){drawPoster();$('posterImageStatus').textContent='يتم تحميل الصور الست المعتمدة من مجلد backgrounds.';}if(page==='sequence')renderSequence();if(page==='assets')renderAssets();if(page==='delivery')renderChecklist()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='studio'){drawPoster();$('posterImageStatus').textContent='يتم تحميل الخلفيات الست المعتمدة وأربع إضافات جديدة من جذر المستودع.';}if(page==='sequence')renderSequence();if(page==='assets')renderAssets();if(page==='delivery')renderChecklist()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
 $('saveBrief').onclick=save;fields.forEach(k=>$(k).addEventListener('change',()=>{updateOverview();localStorage.setItem(storeKey,JSON.stringify({campaign:readBrief(),assets,sequence,approved:[...approved]}))}));
 function renderSequence(){$('sequenceList').innerHTML=sequence.map((a,i)=>'<article class="asset"><div class="asset-top"><h3>'+a.stage+'</h3><span class="pill">المرحلة '+(i+1)+'</span></div><div class="field"><label>عنوان المنشور</label><input data-seq-title="'+i+'" value="'+esc(a.title)+'"></div><div class="field"><label>النص المقترح</label><textarea data-seq-copy="'+i+'">'+esc(a.copy)+'</textarea></div><p class="muted">التوجيه الفني: '+esc(a.visual)+'</p></article>').join('');document.querySelectorAll('[data-seq-title]').forEach(x=>x.onchange=()=>{sequence[+x.dataset.seqTitle].title=x.value;saveQuiet()});document.querySelectorAll('[data-seq-copy]').forEach(x=>x.onchange=()=>{sequence[+x.dataset.seqCopy].copy=x.value;saveQuiet()})}
@@ -120,7 +120,11 @@ const posterBackgrounds={
  hf3:{src:assetRoot+'backgrounds/teaser-road.png',headline:'رحلتك تبدأ من هنا',sub:'اكتشف طريقاً جديداً نحو وجهتك القادمة',eyebrow:'كل طريق يحمل حكاية جديدة',align:'right'},
  hf4:{src:assetRoot+'backgrounds/compass-discovery.png',headline:'وجهتك لها اتجاه',sub:'اكتشف وجهات جديدة مع مسار',eyebrow:'اكتشافك يبدأ باتجاه واضح',align:'right'},
  hf5:{src:assetRoot+'backgrounds/globe-discovery.png',headline:'العالم أقرب مما تتخيل',sub:'وجهات وتجارب تنتظرك مع مسار',eyebrow:'عالم كامل من الاكتشاف ينتظرك',align:'right'},
- hf6:{src:assetRoot+'backgrounds/lighthouse-discovery.png',headline:'اكتشافك القادم يبدأ من هنا',sub:'مع مسار، لكل وجهة حكاية',eyebrow:'الضوء يكشف لك وجهة جديدة',align:'right'}
+ hf6:{src:assetRoot+'backgrounds/lighthouse-discovery.png',headline:'اكتشافك القادم يبدأ من هنا',sub:'مع مسار، لكل وجهة حكاية',eyebrow:'الضوء يكشف لك وجهة جديدة',align:'right'},
+ new1:{src:assetRoot+'hf_20261217_091319_706cb6e9228df589a48c05948dd8d78a6c1095271f9587fddde9e7223a8ef7d1_0e42e746-0433-4db6-9943-45324b496848.png',headline:'كل اكتشاف يبدأ بسؤال',sub:'ما الوجهة التي تنتظرك؟ اكتشفها مع مسار',eyebrow:'هناك تجربة جديدة تقترب',align:'right'},
+ new2:{src:assetRoot+'hf_20261217_092017_7912206f994d0fd407f75e0d1892b650cd6294fc4e1eeee1d855be92e4f07506_ad2c273c-9253-49ff-9a10-a9c6cb46d806.png',headline:'وجهتك أقرب مما تظن',sub:'خطوة واحدة تفصلك عن اكتشاف جديد',eyebrow:'افتح باب الاحتمالات',align:'right'},
+ new3:{src:assetRoot+'hf_20261217_092424_95d61424478cabf05256ef40a898123214a20a9492eb11002498eb1e1eed13a6_7591f5ae-9402-42d0-bd96-23453f06c590.png',headline:'اقتربت حكايتك الجديدة',sub:'استعد لتجربة اكتشاف مختلفة مع مسار',eyebrow:'العد التنازلي بدأ',align:'right'},
+ new4:{src:assetRoot+'hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png',headline:'خطوتك القادمة تبدأ هنا',sub:'اكتشف ما ينتظرك في عالم مسار',eyebrow:'وجهة جديدة… احتمال جديد',align:'right'}
 };
 const loadedBackgrounds={};
 function loadCampaignImage(src,onload,onerror){
@@ -172,7 +176,7 @@ function drawPoster(){
 }
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;limitHeadline();drawPoster()}
 $('template').addEventListener('change',selectCampaignBackground);
-$('posterImageStatus').textContent='الصور الست المعتمدة متاحة للاختيار كخلفيات للبوستر.';
+$('posterImageStatus').textContent='الخلفيات الست المعتمدة وأربع إضافات جديدة متاحة للاختيار؛ الإضافات الأربع مسودات مستقلة.';
 function wrapCenter(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';ctx.direction='rtl';const words=String(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,x,y+i*lh))}
 
 function limitHeadline(){const el=$('posterHeadline');const words=el.value.trim().split(/\s+/).filter(Boolean);if(words.length>6)el.value=words.slice(0,6).join(' ');$('headlineCount').textContent=el.value.trim()?el.value.trim().split(/\s+/).filter(Boolean).length+' / 6 كلمات':'حتى 6 كلمات'}
