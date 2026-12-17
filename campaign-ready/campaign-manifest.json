@@ -133,5 +133,16 @@
       "format": "9:16",
       "file": "campaign/posters/globe-story.svg"
     }
-  ]
+  ],
+  "png_export": {
+    "available": true,
+    "method": "Browser canvas export from campaign/posters/index.html",
+    "dimensions": [
+      "1080x1350",
+      "1080x1080",
+      "1080x1920"
+    ],
+    "persisted_in_repository": false,
+    "review_required": true
+  }
 }
