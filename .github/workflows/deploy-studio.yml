@@ -15,7 +15,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: masar-poster-main-writes
+  group: masar-poster-main-publish
   cancel-in-progress: false
 jobs:
   deploy:
