@@ -45,14 +45,14 @@
 <section id="page-studio" class="page hidden">
 <div class="pagehead"><div><h1>مصمم بوسترات مسار</h1><div class="muted">تركيب برمجي قابل للتحرير مستند إلى التصاميم الأربعة الأصلية، لا إلى قوالب سياحية عامة.</div></div><div class="actions"><button class="secondary" id="randomIdea">فكرة تشويقية</button><button class="primary" id="downloadPoster">تنزيل PNG</button></div></div>
 <div class="panel preview-layout"><div class="canvas-wrap"><canvas id="poster" width="1080" height="1350"></canvas></div><div class="preview-controls">
-<div class="field"><label>خلفية الحملة</label><select id="template"><option value="hf1">خلفية Higgsfield 01</option><option value="hf2">خلفية Higgsfield 02</option><option value="hf3">خلفية Higgsfield 03</option><option value="hf4">خلفية Higgsfield 04</option><option value="road">الخلفية القديمة — الطريق</option><option value="gateway">الخلفية القديمة — البوابة</option><option value="globe">الخلفية القديمة — الكرة الزجاجية</option></select></div>
+<div class="field"><label>خلفية الحملة</label><select id="template"><option value="hf1">الصورة الجديدة 01 — Higgsfield</option><option value="hf2">الصورة الجديدة 02 — Higgsfield</option><option value="hf3">الصورة الجديدة 03 — Higgsfield</option><option value="hf4">الصورة الجديدة 04 — Higgsfield</option></select></div>
 <div class="field"><label>المقاس</label><select id="format"><option value="portrait" selected>عمودي 1080×1350 — منشور إعلاني</option><option value="square">مربع 1080×1080</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option></select></div>
 <div class="field"><label>العبارة العلوية</label><input id="posterEyebrow" value="تجربة جديدة لاكتشاف الوجهات اليمنية"></div>
 <div class="field"><label>العنوان</label><textarea id="posterHeadline" maxlength="90">أين تبدأ الحكاية</textarea><div class="muted" id="headlineCount">3 كلمات كحد أقصى</div></div>
 <div class="field"><label>النص المساند</label><textarea id="posterSub" placeholder="رسالة قصيرة توضح الإعلان">وجهتك القادمة أقرب مما تتخيل</textarea></div>
 <div class="field"><label>التذييل</label><input id="posterFooter" value="masar-ym.vercel.app"></div>
-<div class="field"><label>حالة الخلفيات</label><div class="muted" id="posterImageStatus">يتم تحميل الخلفيات الثلاث مباشرة من مجلد الحملة في GitHub.</div></div>
-<div class="notice">الخلفيات الأصلية محفوظة كما هي. العنوان العربي والشعار الرسمي والتذييل تُركّب كطبقات مستقلة قابلة للتعديل، ويمكن تنزيل الناتج PNG دون إعادة توليد الصور.</div>
+<div class="field"><label>حالة الخلفيات</label><div class="muted" id="posterImageStatus">يتم تحميل الصور الأربع الجديدة من جذر مستودع GitHub.</div></div>
+<div class="notice">يعتمد المصمم حصرياً على الصور الأربع الجديدة المولّدة في Higgsfield. العنوان العربي والشعار الرسمي والتذييل طبقات مستقلة قابلة للتعديل، دون إطارات.</div>
 </div></div>
 </section>
 
@@ -118,10 +118,7 @@ const posterBackgrounds={
  hf1:{src:assetRoot+'hf_20261217_091319_706cb6e9228df589a48c05948dd8d78a6c1095271f9587fddde9e7223a8ef7d1_0e42e746-0433-4db6-9943-45324b496848.png',headline:'أين تبدأ الحكاية',sub:'وجهتك القادمة أقرب مما تتخيل',eyebrow:'تجربة جديدة لاكتشاف الوجهات اليمنية',align:'right'},
  hf2:{src:assetRoot+'hf_20261217_092017_7912206f994d0fd407f75e0d1892b650cd6294fc4e1eeee1d855be92e4f07506_ad2c273c-9253-49ff-9a10-a9c6cb46d806.png',headline:'ما وراء المسار',sub:'اكتشف عالماً من الوجهات اليمنية',eyebrow:'هناك تجربة جديدة تقترب',align:'left'},
  hf3:{src:assetRoot+'hf_20261217_092424_95d61424478cabf05256ef40a898123214a20a9492eb11002498eb1e1eed13a6_7591f5ae-9402-42d0-bd96-23453f06c590.png',headline:'وجهتك لم تُكتشف',sub:'اقترب موعد اكتشاف مسار',eyebrow:'عالم من الوجهات بانتظارك',align:'right'},
- hf4:{src:assetRoot+'hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png',headline:'اقترب الموعد',sub:'استعد لاكتشاف تجربة مسار',eyebrow:'بقي القليل على الانطلاق',align:'right'},
- road:{src:assetRoot+'backgrounds/teaser-road.png',headline:'أين تبدأ الحكاية',sub:'وجهتك القادمة أقرب مما تتخيل',eyebrow:'تجربة جديدة لاكتشاف الوجهات اليمنية',align:'right'},
- gateway:{src:assetRoot+'backgrounds/teaser-gateway.png',headline:'ما وراء المسار',sub:'اكتشف عالماً من الوجهات اليمنية',eyebrow:'هناك تجربة جديدة تقترب',align:'left'},
- globe:{src:assetRoot+'backgrounds/teaser-globe.png',headline:'وجهتك لم تُكتشف',sub:'اقترب موعد اكتشاف مسار',eyebrow:'عالم من الوجهات بانتظارك',align:'right'}
+ hf4:{src:assetRoot+'hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png',headline:'اقترب الموعد',sub:'استعد لاكتشاف تجربة مسار',eyebrow:'بقي القليل على الانطلاق',align:'right'}
 };
 const loadedBackgrounds={};
 function loadCampaignImage(src,onload,onerror){
@@ -176,7 +173,7 @@ function drawPoster(){
 }
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;limitHeadline();drawPoster()}
 $('template').addEventListener('change',selectCampaignBackground);
-$('posterImageStatus').textContent='تم ربط صور Higgsfield الأربع من GitHub؛ اختر إحداها لتكون خلفية البوستر.';
+$('posterImageStatus').textContent='الصور الأربع الجديدة فقط متاحة للاختيار كخلفيات للبوستر.';
 function wrapCenter(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';ctx.direction='rtl';const words=String(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,x,y+i*lh))}
 
 function limitHeadline(){const el=$('posterHeadline');const words=el.value.trim().split(/\s+/).filter(Boolean);if(words.length>3)el.value=words.slice(0,3).join(' ');$('headlineCount').textContent=el.value.trim()?el.value.trim().split(/\s+/).filter(Boolean).length+' / 3 كلمات':'3 كلمات كحد أقصى'}
