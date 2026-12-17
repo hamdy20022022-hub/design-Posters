@@ -31,7 +31,7 @@
 - اترك Build command فارغاً، وPublish directory = `.`، وFunctions directory = `netlify/functions` (أو اترك Netlify يقرأها من `netlify.toml`).
 - أضف متغير البيئة `HF_CREDENTIALS` في Site configuration → Environment variables إذا أردت تشغيل مولد Higgsfield. لا تضع المفتاح في GitHub أو كود المتصفح.
 - بعد أول نشر، اختبر الصفحة الرئيسية ومصمم البوستر، ثم اختبر `/.netlify/functions/generate-image?health=1` للتأكد من استجابة الدالة. وجود متغير Higgsfield لا يعني أن رصيد API متاح؛ يلزم رصيد مستقل لدى المزود.
-- لم يتم إنشاء موقع Netlify أو ربط حسابك من هنا؛ هذه الملفات تجهز المستودع للنشر بمجرد ربطه بحساب Netlify.
+- تم إنشاء مشروع Netlify باسم `shiny-bavarois-c791ca` وربطه بالمستودع على الفرع `masar/four-image-poster-production`. لم يكتمل أي نشر بعد؛ سجل Netlify يعرض `Skipped due to account credit usage exceeded` لأن رصيد الفريق استُهلك في دورة الفوترة الحالية. بعد استئناف النشر، راجع سجل Deploys واختبر الواجهة والدالة قبل اعتماد الموقع.
 
 ## حماية الأصول
 لا تستبدل ملفات `مجلد جديد/` الأصلية. المخرجات الجديدة تحفظ في مجلد حملة منفصل، وتظل مسودات حتى الاعتماد البشري.
