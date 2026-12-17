@@ -132,8 +132,9 @@ Object.entries(posterBackgrounds).forEach(([key,item])=>{
   if(loadedBackgrounds[key].src!==fallback){loadedBackgrounds[key]=loadCampaignImage(fallback,()=>{drawPoster();$('posterImageStatus').textContent='تم تحميل الخلفية الأصلية من المستودع.';},()=>{$('posterImageStatus').textContent='تعذر تحميل الخلفية '+key+'؛ تحقق من الاتصال ثم أعد تحميل الصفحة.';});}
  });
 });
-const masarLogo=loadCampaignImage(assetRoot+'campaign-ready/official-logo-white.png',()=>drawPoster(),()=>{
- loadCampaignImage('https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/campaign-ready/official-logo-white.png',()=>drawPoster(),()=>{});
+let masarLogo;
+masarLogo=loadCampaignImage(assetRoot+'campaign-ready/official-logo-white.png',()=>drawPoster(),()=>{
+ masarLogo=loadCampaignImage('https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/campaign-ready/official-logo-white.png',()=>drawPoster(),()=>{});
 });
 function drawCover(img,w,h){
  if(!img||!img.complete||!img.naturalWidth)return false;
