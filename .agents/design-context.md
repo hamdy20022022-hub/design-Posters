@@ -1,11 +1,11 @@
 # Masar visual design context
 
 ## Canonical reference hierarchy
-1. **AI image style:** the four Higgsfield-generated PNG references stored at the repository root (filenames are listed in `docs/higgsfield-style-guide.md`). Inspect all four before generating new image layers. They are the primary reference for image treatment, lighting, color grade, realism, texture, depth and overall art direction.
-2. **Finished poster layout/brand:** the four original JPG references in `مجلد جديد/`. They remain the authority for logo, typography, hierarchy, footer and campaign composition.
-3. **Implementation examples:** `campaign/posters/` and `backgrounds/`.
+1. **Primary style references: exactly the eight Masar poster artworks generated with Higgsfield.** These eight images define the campaign's image-generation style and must be inspected together before new generation. Do not substitute the four older/source poster images or the separate four root-level PNG images for this set.
+2. **Secondary brand/layout references:** the four original JPGs in `مجلد جديد/` may be consulted only for official brand layout details such as logo, Arabic text hierarchy and footer; they are not the primary visual style reference.
+3. **Asset mapping:** the exact repository paths for the eight approved Higgsfield poster images still need to be registered in the campaign asset index. Never infer membership from filenames. Until the eight paths are mapped, do not claim that another group is the approved set.
 
-Read `docs/higgsfield-style-guide.md` and `skills/masar-launch-poster/SKILL.md` before any new campaign design. New work must combine the Higgsfield image-generation style with the original Masar poster layout system. Do not revert to generic tourism imagery or invent a different aesthetic.
+Read `docs/higgsfield-style-guide.md` and `skills/masar-launch-poster/SKILL.md` before any new campaign design.
 
 ## Brand and campaign
 - Brand: Masar / مسار.
