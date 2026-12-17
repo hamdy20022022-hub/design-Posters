@@ -83,6 +83,7 @@
 <div class="field"><label>موقع الشعار عمودياً</label><input id="logoY" type="range" min="0" max="40" value="5"></div>
 <div class="field"><label>حجم الشعار</label><input id="logoSize" type="range" min="8" max="35" value="19"></div>
 <div class="field"><label>موقع التذييل عمودياً</label><input id="footerY" type="range" min="75" max="99" value="89"></div>
+<div class="field"><label>موقع التذييل أفقياً</label><input id="footerX" type="range" min="0" max="100" value="93"></div>
 <div class="field"><label>حجم التذييل</label><input id="footerSize" type="range" min="12" max="40" value="23"></div>
 <button class="quiet" id="resetPosterEdits" type="button">إعادة ضبط مواقع وأحجام هذا البوستر</button></div>
 <div class="notice">يمكنك تعديل الخلفية والنصوص والشعار كلٌّ على حدة. تبقى الألوان والخطوط والهوية كما هي.</div>
@@ -163,7 +164,7 @@ const loadedBackgrounds={};
 Object.entries(posterBackgrounds).forEach(([key,item])=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{drawPoster();$('posterImageStatus').textContent='تم تحميل خلفيات البوسترات العشرة.'};img.onerror=()=>{$('posterImageStatus').textContent='تعذر تحميل صورة Higgsfield: '+item.src};img.src=item.src;loadedBackgrounds[key]=img});
 const masarLogo=new Image();masarLogo.src='../campaign-ready/official-logo-white.png';masarLogo.onload=()=>drawPoster();
 function drawCover(img,w,h,x=0,y=0){if(!img||!img.complete||!img.naturalWidth)return;const scale=Math.max(w/img.width,h/img.height),sw=img.width*scale,sh=img.height*scale;ctx.drawImage(img,x+(w-sw)/2,y+(h-sh)/2,sw,sh)}
-const editDefaults={bgX:0,bgY:0,bgZoom:100,eyebrowX:50,eyebrowY:63,eyebrowSize:25,headlineX:50,headlineY:71,headlineSize:70,subX:50,subY:81,subSize:30,logoX:50,logoY:5,logoSize:19,footerY:89,footerSize:23};
+const editDefaults={bgX:0,bgY:0,bgZoom:100,eyebrowX:50,eyebrowY:63,eyebrowSize:25,headlineX:50,headlineY:71,headlineSize:70,subX:50,subY:81,subSize:30,logoX:50,logoY:5,logoSize:19,footerX:93,footerY:89,footerSize:23};
 let posterEdits={};const editKey=()=>$('template').value;
 function currentEdit(){return {...editDefaults,...(posterEdits[editKey()]||{})}}
 function saveEdit(){posterEdits[editKey()]=currentEdit();localStorage.setItem('masar-poster-edits-v1',JSON.stringify(posterEdits))}
@@ -181,7 +182,7 @@ function drawPoster(){
  wrapCenter($('posterSub').value,w*ed.subX/100,h*ed.subY/100,w*.86,Math.max(22,ed.subSize*1.5*scale),'500 '+Math.max(16,ed.subSize*scale)+'px "Readex Pro"','#e1f1e8');
  ctx.restore();
  const fy=h*ed.footerY/100;ctx.save();ctx.strokeStyle='rgba(255,255,255,.52)';ctx.lineWidth=2*scale;ctx.beginPath();ctx.moveTo(w*.07,fy);ctx.lineTo(w*.93,fy);ctx.stroke();
- ctx.fillStyle='#fff';ctx.font='600 '+Math.max(12,ed.footerSize*scale)+'px "Readex Pro"';ctx.textAlign='right';ctx.direction='rtl';ctx.fillText($('posterFooter').value,w*.93,fy+Math.max(18,ed.footerSize*1.8*scale));ctx.restore();
+ ctx.fillStyle='#fff';ctx.font='600 '+Math.max(12,ed.footerSize*scale)+'px "Readex Pro"';ctx.textAlign='right';ctx.direction='rtl';ctx.textAlign='center';ctx.fillText($('posterFooter').value,w*ed.footerX/100,fy+Math.max(18,ed.footerSize*1.8*scale));ctx.restore();
 }
 let posterText={};try{posterText=JSON.parse(localStorage.getItem('masar-poster-text-v1')||'{}')||{}}catch(e){posterText={}}
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;const saved=posterText[editKey()];$('posterHeadline').value=saved?.headline??item.headline;$('posterSub').value=saved?.sub??item.sub;$('posterEyebrow').value=saved?.eyebrow??item.eyebrow;limitHeadline();drawPoster()}
