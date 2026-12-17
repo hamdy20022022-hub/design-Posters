@@ -47,6 +47,14 @@
 <div class="panel preview-layout"><div class="canvas-wrap"><canvas id="poster" width="1080" height="1350"></canvas></div><div class="preview-controls">
 <div class="field"><label>خلفية الحملة</label><select id="template"><option value="road">الطريق المضيء — أين تبدأ الحكاية</option><option value="gateway">البوابة — ما وراء المسار</option><option value="globe">الكرة الزجاجية — وجهتك لم تُكتشف</option></select></div>
 <div class="field"><label>المقاس</label><select id="format"><option value="portrait" selected>عمودي 1080×1350 — منشور إعلاني</option><option value="square">مربع 1080×1080</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option></select></div>
+<div class="panel" style="padding:13px;margin:0;background:#f8fbf8">
+<h2 style="margin-bottom:10px">ضبط موضع وحجم الخلفية</h2>
+<div class="field"><label for="backgroundZoom">تكبير / تصغير الخلفية <output id="backgroundZoomValue">110%</output></label><input id="backgroundZoom" type="range" min="80" max="180" value="110" step="1"></div>
+<div class="field"><label for="backgroundX">تحريك أفقي <output id="backgroundXValue">0</output></label><input id="backgroundX" type="range" min="-40" max="40" value="0" step="1"></div>
+<div class="field"><label for="backgroundY">تحريك رأسي <output id="backgroundYValue">-10</output></label><input id="backgroundY" type="range" min="-40" max="40" value="-10" step="1"></div>
+<button class="quiet" id="resetBackground" type="button">إعادة ضبط الخلفية</button>
+<p class="muted">حرّك الخلفية حتى تظهر الكرة في المساحة المناسبة، واترك النص في مساحة مستقلة. التغييرات تظهر فوراً وتُحفظ على هذا الجهاز.</p>
+</div>
 <div class="field"><label>العبارة العلوية</label><input id="posterEyebrow" value="تجربة جديدة لاكتشاف الوجهات اليمنية"></div>
 <div class="field"><label>العنوان</label><textarea id="posterHeadline" maxlength="90">أين تبدأ الحكاية</textarea><div class="muted" id="headlineCount">3 كلمات كحد أقصى</div></div>
 <div class="field"><label>النص المساند</label><textarea id="posterSub" placeholder="رسالة قصيرة توضح الإعلان">وجهتك القادمة أقرب مما تتخيل</textarea></div>
@@ -121,7 +129,12 @@ const posterBackgrounds={
 const loadedBackgrounds={};
 Object.entries(posterBackgrounds).forEach(([key,item])=>{const img=new Image();img.onload=()=>drawPoster();img.onerror=()=>{$('posterImageStatus').textContent='تعذر تحميل الخلفية: '+item.src};img.src=item.src;loadedBackgrounds[key]=img});
 const masarLogo=new Image();masarLogo.src='../campaign-ready/official-logo-white.png';masarLogo.onload=()=>drawPoster();
-function drawCover(img,w,h){const scale=Math.max(w/img.width,h/img.height),sw=img.width*scale,sh=img.height*scale;ctx.drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh)}
+const backgroundDefaults={road:{zoom:1,x:0,y:0},gateway:{zoom:1,x:0,y:0},globe:{zoom:1.1,x:0,y:-10}};
+const backgroundAdjustments=JSON.parse(localStorage.getItem('masar-poster-background-adjustments-v1')||'null')||structuredClone(backgroundDefaults);
+function currentBackgroundAdjustment(){return backgroundAdjustments[$('template').value]||{zoom:1,x:0,y:0}}
+function updateBackgroundControls(){const a=currentBackgroundAdjustment();$('backgroundZoom').value=Math.round(a.zoom*100);$('backgroundX').value=a.x;$('backgroundY').value=a.y;$('backgroundZoomValue').textContent=Math.round(a.zoom*100)+'%';$('backgroundXValue').textContent=a.x;$('backgroundYValue').textContent=a.y}
+function saveBackgroundAdjustment(){const key=$('template').value;backgroundAdjustments[key]={zoom:Number($('backgroundZoom').value)/100,x:Number($('backgroundX').value),y:Number($('backgroundY').value)};localStorage.setItem('masar-poster-background-adjustments-v1',JSON.stringify(backgroundAdjustments));updateBackgroundControls();drawPoster()}
+function drawCover(img,w,h){const a=currentBackgroundAdjustment(),scale=Math.max(w/img.width,h/img.height)*a.zoom,sw=img.width*scale,sh=img.height*scale;ctx.drawImage(img,(w-sw)/2+w*a.x/100,(h-sh)/2+h*a.y/100,sw,sh)}
 function drawPoster(){
  const [w,h]=sizes[$('format').value];canvas.width=w;canvas.height=h;
  const key=$('template').value,background=loadedBackgrounds[key],scale=Math.min(w/1080,h/1350);
@@ -145,7 +158,10 @@ function drawPoster(){
  ctx.fillStyle='#fff';ctx.font='600 '+Math.max(18,23*scale)+'px "Readex Pro"';ctx.textAlign='center';ctx.direction='ltr';ctx.fillText($('posterFooter').value,w/2,fy+8*scale);ctx.restore();
 }
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;limitHeadline();drawPoster()}
-$('template').addEventListener('change',selectCampaignBackground);
+$('template').addEventListener('change',()=>{updateBackgroundControls();selectCampaignBackground()});
+['backgroundZoom','backgroundX','backgroundY'].forEach(id=>$(id).addEventListener('input',saveBackgroundAdjustment));
+$('resetBackground').onclick=()=>{backgroundAdjustments[$('template').value]=structuredClone(backgroundDefaults[$('template').value]||{zoom:1,x:0,y:0});localStorage.setItem('masar-poster-background-adjustments-v1',JSON.stringify(backgroundAdjustments));updateBackgroundControls();drawPoster()};
+updateBackgroundControls();
 $('posterImageStatus').textContent='تم ربط الخلفيات الثلاث من مستودع الحملة؛ اختر الخلفية ثم نزّل البوستر.';
 function wrapCenter(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';ctx.direction='rtl';const words=String(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,x,y+i*lh))}
 
