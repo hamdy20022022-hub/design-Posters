@@ -5,19 +5,19 @@ description: End-to-end Masar pre-launch campaign planning and poster production
 # Masar Campaign Studio
 
 ## Source of truth
-Read `.agents/design-context.md`, `docs/higgsfield-style-guide.md`, and `skills/masar-launch-poster/SKILL.md` first.
-- Four root-level Higgsfield PNGs define the canonical AI image style.
-- Four original JPGs in `مجلد جديد/` define the finished poster layout and brand hierarchy.
-Never modify either reference set.
+Read `.agents/design-context.md` first.
+- The only approved poster backgrounds are the six images directly inside the root `backgrounds/` folder: `teaser-gateway.png`, `teaser-globe.png`, `teaser-road.png`, `compass-discovery.png`, `globe-discovery.png`, and `lighthouse-discovery.png`.
+- Never load or export `backgrounds/generated/`, root-level `hf_*.png`, or older/source poster images as backgrounds.
+- Keep the official logo and Arabic copy as separate editable layers.
 
 ## Campaign objective
 Promote the upcoming Masar platform before public website launch. Create curiosity, questions, anticipation and a gradual product reveal. Do not produce generic landscape, heritage or destination showcase campaigns.
 
 ## Locked visual language
-New generated image layers must match the eight approved Higgsfield poster references in lighting, color grading, contrast, realism, texture, depth, camera language and finish. Finished posters must retain the original Masar system: emerald/leaf-green and white palette, centered official white logo, bold centered Readex Pro Arabic headline, smaller support copy, restrained white map/route/pin motifs, composition devices from the originals, and centered website pill between white footer rules. No decorative frame, generated Arabic text or generated logo.
+Use only the six approved backgrounds. Finished posters must retain a consistent Masar identity: emerald/leaf-green and white palette, centered official white logo, bold Readex Pro Arabic headline, smaller support copy, and centered website footer. Use full-bleed imagery with no decorative frame, no generated Arabic text and no generated logo.
 
 ## Production workflow
-1. Inspect all four Higgsfield PNG references and all four original poster references.
+1. Review the six approved backgrounds in the root `backgrounds/` folder and select the one that best serves the asset message.
 2. Define one marketing job, audience response and focal idea per asset.
 3. Write concise Arabic teaser copy; verify every product claim.
 4. Generate clean photo layers in Higgsfield using the canonical prompt guide and attached reference images where supported.
