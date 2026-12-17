@@ -1,27 +1,38 @@
 ---
 name: masar-launch-poster
-description: Build pre-launch promotional posters for Masar by matching the four supplied reference posters in visual language while changing only the marketing message and composition devices already present in those references.
+description: Build Masar pre-launch posters by matching the Higgsfield-generated campaign image references and the original four finished poster layouts.
 license: MIT
 ---
 # Masar Launch Poster Skill
 
+## Mandatory reading
+Before creating any poster or image prompt, read:
+1. `.agents/design-context.md`
+2. `docs/higgsfield-style-guide.md`
+3. This skill.
+
 ## Non-negotiable objective
-Create teaser and launch-awareness marketing for Masar BEFORE the website is publicly launched. The poster sells curiosity about the platform, not a specific Yemeni destination. Do not default to landscapes, heritage, Socotra, mountains, coasts or generic tourism imagery.
+Create teaser and launch-awareness marketing for Masar BEFORE the website is publicly launched. The poster sells curiosity about the platform, not a specific Yemeni destination. Do not default to generic landscapes, heritage, Socotra, mountains, coasts or generic tourism imagery.
 
 ## Binding reference set
-The four originals are in `مجلد جديد/`:
-1. `مسار البوستر 1 copy.jpg`: green gradient, centered white logo, photo collage in rough white brush masks, location pins, centered white Arabic headline, bottom URL pill and horizontal rules.
-2. `بوستر مسار 2 copy.jpg`: same green/white system, white map graphic, dotted route and location pins, large white headline, support copy and footer URL pill.
-3. `بوستر مسار 3 copy.jpg`: same green/white system, centered white logo, tilted smartphone mockup, white map accents, bold Arabic headline and footer.
-4. `مسار 4 copy.jpg`: same green/white system, photo collage with rough white brush edges, magnifying glass focal device, small white line-art icons, bold centered Arabic headline and footer.
+- **Higgsfield image style references:** four PNGs in the repository root beginning `hf_20261217_`. Their exact filenames are enumerated in `docs/higgsfield-style-guide.md`. Inspect all four; use them as the primary image-generation style reference.
+- **Finished poster/brand references:** four original JPGs in `مجلد جديد/`. They govern logo placement, typography, hierarchy, green campaign identity, route/pin language and footer.
+- **Official logo:** `campaign-ready/official-logo-white.png`, composited as a separate layer.
 
 ## Style lock
-- Keep the emerald/leaf-green gradient family; white logo and typography; restrained pale-green accents.
-- Keep the logo centered near the top, not redrawn, recolored or generated.
-- Use **Readex Pro** for Arabic headlines and supporting copy, verified from the live Masar website source. Keep the original bold display weight, strong scale, centered alignment and white color. Wait for the font to load before Canvas export. The website also loads Aref Ruqaa for decorative display use; do not substitute it for the poster's bold sans headline.
-- Preserve white line-art motifs, route/pin language, irregular dry-brush photo cutouts, and the bottom website pill between thin white horizontal rules.
-- The four originals are style references only. Never overwrite them, crop them, or send them as image-generation/edit inputs. Generate new imagery from text prompts using their visual language as a written style guide. Never use their old logo in final exports. Use `campaign-ready/official-logo-white.png` as a separate transparent compositing layer.
-- Vary only among the four reference composition devices: collage, map/route, smartphone, magnifying glass. No unrelated art direction.
+Match the Higgsfield references for image lighting, color grade, contrast, realism, texture, depth, camera language and polish. Match the original posters for the finished layout: emerald/leaf-green system, centered official white logo, bold centered white Arabic headline in Readex Pro, smaller support copy, restrained line-art/map/route/pins, and centered website pill between thin white footer rules. Use dry-brush photo masks only where the selected original composition uses them. No decorative frame.
+Do not generate Arabic copy, logo, watermark, fake UI or readable signs inside the image model. Compose all text and the official logo separately as editable layers.
+
+## Higgsfield workflow
+1. Inspect all four root Higgsfield PNG references and the closest original poster reference.
+2. Write one focused concept and one clear focal subject.
+3. Attach the closest Higgsfield reference image(s) in the Higgsfield UI/API workflow when supported; the prompt alone is not a substitute for reference images.
+4. Use the stable prompt template and negative instructions in `docs/higgsfield-style-guide.md`.
+5. Generate a clean image layer with negative space for logo, Arabic headline, support copy and footer.
+6. Generate portrait 4:5 by default; adapt each output ratio by recomposition, never stretching.
+7. Compare the output against the references and reject style drift.
+8. Save original output and prompt/model/date/reference metadata in a campaign-specific folder.
+9. Compose Arabic typography, official logo and footer in editable SVG/HTML/Canvas; run RTL, spelling, contrast, logo and layout QA.
 
 ## Pre-launch campaign architecture
 1. Teaser: hint at an upcoming discovery experience without revealing everything.
@@ -30,18 +41,9 @@ The four originals are in `مجلد جديد/`:
 4. Product hint: use an actual approved screenshot; never fabricate a UI.
 5. Countdown/reveal: only when the owner authorizes timing.
 
-Copy directions (not mandatory slogans): "شيء جديد يقترب..."، "كم مكاناً لم تكتشفه بعد؟"، "رحلتك القادمة تبدأ بسؤال"، "قريباً... مسار".
-
-## Production pipeline
-1. Read this skill and `.agents/design-context.md`.
-2. Inspect all four reference JPGs before making any visual.
-3. Define one audience response and one marketing job per poster.
-4. Generate clean image layers using the references; do not ask an image model to render Arabic copy or the logo.
-5. Compose photo layers, brush masks, route/pins, Arabic typography, official logo and footer with editable HTML/CSS/SVG/Canvas.
-6. Create distinct concepts only within the four original composition families.
-7. Re-layout each ratio; never stretch.
-8. Run visual comparison, Arabic RTL/spelling, logo integrity, contrast and dimensions QA.
-9. Keep drafts separate. Never publish without human approval.
-
-## Definition of done
-The asset belongs to the original four-poster family, creates pre-launch curiosity, invents no destinations/features/screenshots/map geometry/facts, uses the current official logo as a separate layer, has editable source and PNG export, and remains draft until approved.
+## Production and safety
+- Preserve the four original JPGs and four Higgsfield reference PNGs unchanged.
+- Keep all new outputs separate and mark drafts until owner approval.
+- Higgsfield website credits and API billing may differ; verify before generation.
+- Keep `HF_CREDENTIALS` server-side only.
+- Never claim an image was generated with Higgsfield if another model was used. If switching tools, obtain owner approval.
