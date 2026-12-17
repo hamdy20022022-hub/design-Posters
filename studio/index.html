@@ -48,7 +48,7 @@
 <div class="field"><label>خلفية الحملة</label><select id="template"><option value="hf1">الصورة الجديدة 01 — Higgsfield</option><option value="hf2">الصورة الجديدة 02 — Higgsfield</option><option value="hf3">الصورة الجديدة 03 — Higgsfield</option><option value="hf4">الصورة الجديدة 04 — سقطرى</option><option value="hf5">05 — بوصلة الوجهات</option><option value="hf6">06 — عالم من الاكتشاف</option><option value="hf7">07 — منارة الاكتشاف</option></select></div>
 <div class="field"><label>المقاس</label><select id="format"><option value="portrait" selected>عمودي 1080×1350 — منشور إعلاني</option><option value="square">مربع 1080×1080</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option></select></div>
 <div class="field"><label>العبارة العلوية</label><input id="posterEyebrow" value="تجربة جديدة لاكتشاف الوجهات اليمنية"></div>
-<div class="field"><label>العنوان</label><textarea id="posterHeadline" maxlength="90">أين تبدأ الحكاية</textarea><div class="muted" id="headlineCount">3 كلمات كحد أقصى</div></div>
+<div class="field"><label>العنوان</label><textarea id="posterHeadline" maxlength="90">أين تبدأ الحكاية</textarea><div class="muted" id="headlineCount">حتى 6 كلمات</div></div>
 <div class="field"><label>النص المساند</label><textarea id="posterSub" placeholder="رسالة قصيرة توضح الإعلان">وجهتك القادمة أقرب مما تتخيل</textarea></div>
 <div class="field"><label>التذييل</label><input id="posterFooter" value="masar-ym.vercel.app"></div>
 <div class="field"><label>حالة الخلفيات</label><div class="muted" id="posterImageStatus">يتم تحميل الصور الأربع الجديدة من جذر مستودع GitHub.</div></div>
@@ -118,7 +118,7 @@ const posterBackgrounds={
  hf1:{src:assetRoot+'hf_20261217_091319_706cb6e9228df589a48c05948dd8d78a6c1095271f9587fddde9e7223a8ef7d1_0e42e746-0433-4db6-9943-45324b496848.png',headline:'انتهى البحث',sub:'وبدأ الاكتشاف… وجهتك القادمة أقرب مما تتخيل',eyebrow:'كل ما تحتاجه لبداية اكتشاف جديد',align:'right'},
  hf2:{src:assetRoot+'hf_20261217_092017_7912206f994d0fd407f75e0d1892b650cd6294fc4e1eeee1d855be92e4f07506_ad2c273c-9253-49ff-9a10-a9c6cb46d806.png',headline:'مفتاح وجهتك القادمة',sub:'افتح باباً جديداً لاكتشاف الوجهات اليمنية',eyebrow:'كل رحلة تبدأ بخطوة… ومفتاح',align:'left'},
  hf3:{src:assetRoot+'hf_20261217_092424_95d61424478cabf05256ef40a898123214a20a9492eb11002498eb1e1eed13a6_7591f5ae-9402-42d0-bd96-23453f06c590.png',headline:'افتح نافذة جديدة',sub:'على وجهات وتجارب يمنية تستحق الاكتشاف',eyebrow:'دع العالم يتّسع أمامك',align:'right'},
- hf4:{src:assetRoot+'hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png',headline:'وجهات تستحق الاكتشاف',sub:'رحلتك القادمة تبدأ من هنا… مع مسار',eyebrow:'اكتشف جمال اليمن بطريقتك',align:'right'},\n hf5:{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3NJG8pcISKYsm2trblVkLIA5flY/hf_20261217_111402_6af52e9b-b7d0-4ea8-92b6-62ce3faf1363.b7b76bb2588c0ba4864f06ead9e28ccbf1e890e8d01e1d3f8a07a57ad4994caf.png',headline:'وجهتك لها اتجاه',sub:'اكتشف وجهات جديدة مع مسار.',eyebrow:'اكتشافك يبدأ باتجاه واضح',align:'right'},\n hf6:{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3NJG8pcISKYsm2trblVkLIA5flY/hf_20261217_111440_3196fff4-06bf-4d3a-b4d8-675d77187f74.199101dab76e300ff8bae744428432c9cf984111abbe04a39b553846aabbd81d.png',headline:'العالم أقرب مما تتخيل',sub:'وجهات وتجارب تنتظرك مع مسار.',eyebrow:'عالم كامل من الاكتشاف ينتظرك',align:'right'},\n hf7:{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3NJG8pcISKYsm2trblVkLIA5flY/hf_20261217_111330_b2f118f6-2508-450e-bf20-525c783e79be.f511d6f13cfa16d821e3a1b877efa663a4ea619a63040c8480096fa002283189.png',headline:'اكتشافك القادم يبدأ من هنا',sub:'مع مسار، لكل وجهة حكاية.',eyebrow:'الضوء يكشف لك وجهة جديدة',align:'right'}
+ hf4:{src:assetRoot+'hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png',headline:'وجهات تستحق الاكتشاف',sub:'رحلتك القادمة تبدأ من هنا… مع مسار',eyebrow:'اكتشف جمال اليمن بطريقتك',align:'right'},\n hf5:{src:assetRoot+'backgrounds/compass-discovery.png',headline:'وجهتك لها اتجاه',sub:'اكتشف وجهات جديدة مع مسار.',eyebrow:'اكتشافك يبدأ باتجاه واضح',align:'right'},\n hf6:{src:assetRoot+'backgrounds/globe-discovery.png',headline:'العالم أقرب مما تتخيل',sub:'وجهات وتجارب تنتظرك مع مسار.',eyebrow:'عالم كامل من الاكتشاف ينتظرك',align:'right'},\n hf7:{src:assetRoot+'backgrounds/lighthouse-discovery.png',headline:'اكتشافك القادم يبدأ من هنا',sub:'مع مسار، لكل وجهة حكاية.',eyebrow:'الضوء يكشف لك وجهة جديدة',align:'right'}
 };
 const loadedBackgrounds={};
 function loadCampaignImage(src,onload,onerror){
@@ -182,20 +182,20 @@ async function exportCampaignPack(){
   if(!window.JSZip){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('تعذر تحميل أداة ضغط الملفات'));document.head.appendChild(sc)})}
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   if(!masarLogo||!masarLogo.complete||!masarLogo.naturalWidth)throw new Error('لم يتم تحميل شعار مسار الرسمي؛ لن أصدر بوسترات بشعار ناقص.');
-  const zip=new JSZip(),keys=['hf1','hf2','hf3','hf4'];
+  const zip=new JSZip(),keys=['hf1','hf2','hf3','hf4','hf5','hf6','hf7'];
   for(let i=0;i<keys.length;i++){
    const key=keys[i],item=posterBackgrounds[key],img=loadedBackgrounds[key];
    if(!img||!img.complete||!img.naturalWidth)throw new Error('الخلفية رقم '+(i+1)+' لم تكتمل. أعد تحميل الصفحة وانتظر ظهورها.');
    $('template').value=key;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;
    drawPoster();
    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('تعذر تصيير البوستر '+(i+1))),'image/png'));
-   zip.file(['01-discovery','02-key','03-window','04-socotra'][i]+'.png',blob);
-   btn.textContent='تم تجهيز '+(i+1)+' من 4';
+   zip.file(['01-gateway','02-key','03-window','04-socotra','05-compass-discovery','06-globe-discovery','07-lighthouse-discovery'][i]+'.png',blob);
+   btn.textContent='تم تجهيز '+(i+1)+' من 7';
   }
-  const packed=await zip.generateAsync({type:'blob'});download('MASAR-FOUR-CAMPAIGN-POSTERS.zip',packed);toast('تم تجهيز ملفات البوسترات الأربعة');
+  const packed=await zip.generateAsync({type:'blob'});download('MASAR-SEVEN-CAMPAIGN-POSTERS.zip',packed);toast('تم تجهيز ملفات البوسترات السبعة');
  }catch(e){toast(e.message||'تعذر تصدير الحملة')}
  finally{
-  $('template').value=original.template;$('posterHeadline').value=original.headline;$('posterSub').value=original.sub;$('posterEyebrow').value=original.eyebrow;$('format').value=original.format;drawPoster();btn.disabled=false;btn.textContent='تصدير البوسترات الأربعة ZIP';
+  $('template').value=original.template;$('posterHeadline').value=original.headline;$('posterSub').value=original.sub;$('posterEyebrow').value=original.eyebrow;$('format').value=original.format;drawPoster();btn.disabled=false;btn.textContent='تصدير البوسترات السبعة ZIP';
  }
 }
 $('downloadCampaignPack').onclick=exportCampaignPack;
@@ -208,5 +208,5 @@ $('copyPrompt').onclick=()=>{const p=$('aiPrompt').value||makeAIPrompt();navigat
 async function requestHiggsfield(payload){const r=await fetch('/api/generate-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json().catch(()=>({error:'The API endpoint did not return JSON. Deploy the project to Vercel to enable generation.'}));if(!r.ok)throw new Error(data.error||('API error '+r.status));return data}
 $('generateImage').onclick=async()=>{const btn=$('generateImage'),status=$('generationStatus'),gallery=$('generatedGallery');btn.disabled=true;status.textContent='جارٍ إرسال طلب التوليد إلى Higgsfield API...';gallery.innerHTML='';try{const submitted=await requestHiggsfield({action:'generate',model:'kling-image/v4.0/text-to-image',prompt:$('aiPrompt').value||makeAIPrompt(),aspect_ratio:$('aiRatio').value,resolution:$('aiResolution').value});const id=submitted.request_id||submitted.id;if(!id)throw new Error('لم يُرجع مزود التوليد request_id.');status.textContent='تم إرسال الطلب؛ جارٍ متابعة التوليد...';let result=null;for(let i=0;i<60;i++){await new Promise(resolve=>setTimeout(resolve,2500));result=await requestHiggsfield({action:'status',request_id:id});const state=String(result.status||'').toLowerCase();if(['completed','failed','nsfw','canceled'].includes(state))break}if(!result||String(result.status).toLowerCase()!=='completed')throw new Error(result?.error||('انتهت مهلة الانتظار. حالة الطلب: '+(result?.status||'غير معروفة')));const images=result.images||result.output?.images||[];if(!images.length)throw new Error('اكتمل الطلب لكن لم تُرجع الاستجابة روابط صور.');gallery.innerHTML=images.map((im,i)=>'<figure><img style="width:100%;border-radius:10px" src="'+esc(im.url)+'" alt="Masar generated concept '+(i+1)+'"><figcaption class="muted">صورة '+(i+1)+' · <a href="'+esc(im.url)+'" target="_blank" rel="noopener">فتح الأصل</a></figcaption></figure>').join('');status.textContent='اكتمل التوليد. راجع الصور قبل اعتمادها، ثم ارفع الصورة المختارة إلى مصمم البوستر.'}catch(error){status.textContent='تعذر التوليد: '+error.message}finally{btn.disabled=false}};
 
-load();updateOverview();renderAssets();renderSequence();limitHeadline();selectCampaignBackground();drawPoster();makeAIPrompt();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
+load();updateOverview();renderAssets();renderSequence();const requestedTemplate=new URLSearchParams(location.search).get('template');if(requestedTemplate&&posterBackgrounds[requestedTemplate])$('template').value=requestedTemplate;limitHeadline();selectCampaignBackground();drawPoster();makeAIPrompt();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
 </script></body></html>
