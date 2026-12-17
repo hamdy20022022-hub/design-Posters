@@ -1,27 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
-<title id="title">وجهتك أقرب إليك</title><desc id="desc">بوستر مسار بصورة المفتاح الزمردي ضمن كولاج وقصاصات بيضاء.</desc>
+<title id="title">مفتاح اكتشافك</title><desc id="desc">بوستر تشويقي لمسار بأسلوب موحد مع الطريق والبوابة والكرة الزجاجية.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35a66d"/><stop offset=".48" stop-color="#17634e"/><stop offset="1" stop-color="#082f29"/></linearGradient>
- <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#073b30" stop-opacity=".3"/><stop offset=".48" stop-color="#073b30" stop-opacity=".04"/><stop offset="1" stop-color="#052c25" stop-opacity=".94"/></linearGradient>
- <clipPath id="brushA"><path d="M115 365l46-58 124 15 115-27 112 22 125-8 111 32 112-8 77 62-24 104 30 94-56 98-118-18-111 34-135-21-118 28-118-31-109 13-70-64 20-95-24-91z"/></clipPath>
- <clipPath id="brushB"><path d="M215 650l52-35 117 20 112-18 96 29 104-8 116 29 65 55-22 78 14 72-68 57-104-20-111 19-107-22-105 21-101-29-79 8-47-61 17-76z"/></clipPath>
- <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+ <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031d17" stop-opacity=".48"/><stop offset=".42" stop-color="#03251b" stop-opacity=".18"/><stop offset="1" stop-color="#031d17" stop-opacity=".9"/></linearGradient>
 </defs>
-<rect width="1080" height="1350" fill="url(#bg)"/>
-<path d="M50 0C240 160 820 95 1080 0V240C760 320 310 260 0 360Z" fill="#8bd5a7" opacity=".08"/>
-<image xlink:href="../../backgrounds/generated/teaser-emerald-key.png" x="95" y="295" width="890" height="520" preserveAspectRatio="xMidYMid slice" clip-path="url(#brushA)"/>
-<path d="M115 365l46-58 124 15 115-27 112 22 125-8 111 32 112-8 77 62-24 104 30 94-56 98-118-18-111 34-135-21-118 28-118-31-109 13-70-64 20-95-24-91z" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
-<image xlink:href="../../backgrounds/generated/teaser-emerald-key.png" x="215" y="620" width="650" height="330" preserveAspectRatio="xMidYMid slice" clip-path="url(#brushB)"/>
-<path d="M215 650l52-35 117 20 112-18 96 29 104-8 116 29 65 55-22 78 14 72-68 57-104-20-111 19-107-22-105 21-101-29-79 8-47-61 17-76z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
-<path d="M160 880C350 790 545 1015 890 840" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 16" opacity=".95"/>
-<g fill="#fff" stroke="#fff" stroke-width="5"><circle cx="160" cy="880" r="13"/><circle cx="890" cy="840" r="13"/><path d="M160 880l-18 36h36z"/><path d="M890 840l-18 36h36z"/></g>
-<image xlink:href="../../campaign-ready/official-logo-white.png" x="430" y="55" width="220" height="145" preserveAspectRatio="xMidYMid meet"/>
-<text x="540" y="250" fill="#e3f4e9" font-family="Readex Pro,Arial,sans-serif" font-size="26" font-weight="600" text-anchor="middle" direction="rtl">افتح باباً جديداً لاكتشاف وجهتك</text>
+<image xlink:href="../../backgrounds/generated/teaser-emerald-key.png" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
 <rect width="1080" height="1350" fill="url(#shade)"/>
-<text x="540" y="1030" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="70" font-weight="800" text-anchor="middle" direction="rtl">وجهتك أقرب إليك</text>
-<text x="540" y="1100" fill="#e7f4eb" font-family="Readex Pro,Arial,sans-serif" font-size="29" font-weight="500" text-anchor="middle" direction="rtl">لم تكن تحتاج إلى البحث بعيداً… اكتشف ما ينتظرك مع مسار.</text>
-<path d="M85 1230H355M725 1230H995" stroke="#fff" stroke-width="2.5" opacity=".9"/>
-<rect x="390" y="1203" width="300" height="54" rx="27" fill="#dff2e5" fill-opacity=".17" stroke="#fff" stroke-opacity=".7"/>
-<text x="540" y="1238" fill="#fff" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">masar-ym.vercel.app</text>
-<text x="540" y="1298" fill="#c9e9d5" font-family="Readex Pro,Arial,sans-serif" font-size="17" text-anchor="middle" direction="rtl">مسار · اكتشف وجهتك القادمة</text>
+<path d="M70 70H1010V1280H70Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<image xlink:href="../../campaign-ready/official-logo-white.png" x="445" y="90" width="190" height="130" preserveAspectRatio="xMidYMid meet"/>
+<text x="930" y="380" fill="#d9f3e5" font-family="Readex Pro,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="end" direction="rtl">كل اكتشاف يبدأ بفضول</text>
+<path d="M730 440h150" stroke="#a9e3c2" stroke-width="5" stroke-linecap="round"/>
+<text x="930" y="590" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="76" font-weight="800" text-anchor="end" direction="rtl">مفتاح</text>
+<text x="930" y="695" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="76" font-weight="800" text-anchor="end" direction="rtl">اكتشافك</text>
+<text x="930" y="820" fill="#e1f1e8" font-family="Readex Pro,Arial,sans-serif" font-size="27" font-weight="400" text-anchor="end" direction="rtl">افتح باب الفضول… ودع الحكاية تبدأ مع مسار</text>
+<rect x="70" y="1190" width="940" height="2" fill="#fff" opacity=".48"/>
+<text x="930" y="1245" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="22" font-weight="600" text-anchor="end" direction="rtl">اكتشف مساراً جديداً</text>
+<text x="150" y="1245" fill="#d7eee2" font-family="Arial,sans-serif" font-size="20" text-anchor="start">masar-ym.vercel.app</text>
+<text x="930" y="1290" fill="#b9ddca" font-family="Readex Pro,Arial,sans-serif" font-size="16" text-anchor="end" direction="rtl">قريباً</text>
 </svg>
