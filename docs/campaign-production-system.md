@@ -25,3 +25,11 @@ The studio API route uses the official Higgsfield API server-side. Keep `HF_CRED
 
 ## QA
 Check visual similarity to references, official logo integrity, Arabic RTL and spelling, safe areas, contrast, image source, product claims, aspect ratio, file integrity and editable source. Keep all outputs as drafts until owner approval.
+
+## Current campaign deliverables
+- Three campaign background assets are preserved in backgrounds/.
+- Three composed poster directions are available in campaign/posters/, each with portrait 4:5, square 1:1 and story 9:16 SVG files.
+- Arabic copy, captions, story prompts, CTAs and relative publishing windows are documented in campaign-ready/launch-campaign.md and campaign-ready/content-plan.csv.
+- The machine-readable manifest is campaign-ready/campaign-manifest.json; all items remain needs-approval or planned until owner review.
+- The workspace checklist and editable content plan persist in browser local storage; export JSON before switching devices.
+- SVG files are not PNG exports. Review them in the gallery and render final platform-ready PNG files after visual QA.
