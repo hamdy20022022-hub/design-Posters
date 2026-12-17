@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "campaign/**"
+      - "studio/**"
       - "campaign-ready/**"
       - "backgrounds/**"
       - "schemas/**"
