@@ -63,6 +63,16 @@ if manifest_path.exists():
             for key in ("id", "format", "headline", "status"):
                 if not item.get(key):
                     errors.append(f"Manifest asset missing {key}: {item.get('id', '<unknown>')}")
+        backgrounds = manifest.get("background_assets", [])
+        if len(backgrounds) != 3 or any(item.get("status") != "approved" for item in backgrounds):
+            errors.append("Manifest must record all three approved campaign backgrounds")
+        poster_exports = manifest.get("poster_exports", [])
+        if len(poster_exports) != 9:
+            errors.append("Manifest must list all nine poster format exports")
+        for item in backgrounds + poster_exports:
+            file_path = item.get("file")
+            if file_path and not (ROOT / file_path).is_file():
+                errors.append(f"Manifest references missing file: {file_path}")
     except Exception as exc:
         errors.append(f"Invalid campaign manifest JSON: {exc}")
 
