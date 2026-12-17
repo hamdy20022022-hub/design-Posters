@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46b96b"/><stop offset=".48" stop-color="#087b52"/><stop offset="1" stop-color="#033e30"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#canvasBg)"/><g transform="translate(-228 0) scale(1.4222222)"><defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46b96b"/><stop offset=".48" stop-color="#087b52"/><stop offset="1" stop-color="#033e30"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a8efbf" stop-opacity=".42"/><stop offset="1" stop-color="#a8efbf" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+ <clipPath id="brush"><path d="M170 390l30-18 45 12 34-20 48 15 45-18 48 12 40-17 50 20 42-9 35 22-10 60 12 43-24 42 15 42-30 38-48-8-38 19-46-12-42 17-47-19-41 10-40-20-43 8-36-22 8-45-14-40 20-43-9-39z"/></clipPath>
+</defs>
+<rect width="1080" height="1350" fill="url(#bg)"/><circle cx="790" cy="520" r="500" fill="url(#glow)"/>
+<path d="M70 70H1010V1280H70Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<image xlink:href="../../campaign-ready/official-logo-white.png" x="445" y="78" width="190" height="130" preserveAspectRatio="xMidYMid meet"/>
+<ellipse cx="540" cy="590" rx="310" ry="260" fill="#032f25" opacity=".22"/>
+<g transform="rotate(-8 540 565)" filter="url(#shadow)"><rect x="345" y="270" width="390" height="590" rx="58" fill="#001d17" opacity=".35"/></g>
+<g transform="rotate(-8 540 555)">
+ <rect x="365" y="245" width="350" height="590" rx="48" fill="#f4fff7" stroke="#d6f5df" stroke-width="8"/>
+ <rect x="382" y="270" width="316" height="540" rx="32" fill="#073e30"/>
+ <rect x="493" y="282" width="94" height="13" rx="7" fill="#0a211a"/>
+ <circle cx="540" cy="545" r="116" fill="none" stroke="#b4e9c6" stroke-width="3" opacity=".8"/>
+ <path d="M465 565q75-120 150 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+ <path d="M480 610h120" stroke="#b4e9c6" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="540" cy="755" r="9" fill="#d8f3df"/>
+</g>
+<path d="M185 340l45-40 20 35-30 25zM830 335l55-18 12 45-52 12z" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+<path d="M185 700q70-60 135-5t125 0" fill="none" stroke="#d7f3df" stroke-width="4" stroke-dasharray="8 13"/>
+<text x="540" y="860" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="74" font-weight="800" text-anchor="middle" direction="rtl">تجربة جديدة</text>
+<text x="540" y="955" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="74" font-weight="800" text-anchor="middle" direction="rtl">تقترب</text>
+<text x="540" y="1035" fill="#e1f5e8" font-family="Readex Pro,Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" direction="rtl">استعد لاكتشاف مسار بطريقة مختلفة</text>
+<path d="M70 1175H285M795 1175H1010" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<rect x="285" y="1147" width="510" height="56" rx="28" fill="#d9f4e2"/>
+<text x="540" y="1184" fill="#07543c" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">masar-ym.vercel.app</text>
+<text x="540" y="1245" fill="#d9f4e2" font-family="Readex Pro,Arial,sans-serif" font-size="20" text-anchor="middle" direction="rtl">قريباً · مسار</text>
+</g></svg>

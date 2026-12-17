@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "masar-launch-2026",
+  "name": "إطلاق مسار — وجهتك لم تُكتشف بعد",
+  "status": "needs-approval",
+  "objective": "رفع الوعي بمنصة مسار وخلق فضول تدريجي حول تجربة اكتشاف الوجهات اليمنية",
+  "audience": "المهتمون بالسياحة الداخلية والباحثون عن وجهات وتجارب داخل اليمن",
+  "creative_platform": "وجهتك لم تُكتشف بعد",
+  "channels": [
+    "منشورات التواصل الاجتماعي",
+    "القصص التفاعلية"
+  ],
+  "launch_date": null,
+  "approval_note": "لم يتم تأكيد موعد الإطلاق أو موافقة صاحب الحملة؛ لا تنشر مواد الكشف قبل الاعتماد. البوسترات الستة في حالة مراجعة، وليست معتمدة للنشر.",
+  "assets": [
+    {
+      "id": "teaser-01-road",
+      "format": "4:5",
+      "headline": "أين تبدأ الحكاية؟",
+      "copy": "بعض الرحلات تبدأ بسؤال بسيط: إلى أين؟ هناك تجربة جديدة تقترب لتمنح اكتشاف وجهتك القادمة مساحة أوسع. ترقّبوا مسار.",
+      "visual_direction": "طريق مضاء بين تضاريس جبلية يمنية؛ الشعار الرسمي والعنوان كطبقات منفصلة.",
+      "source_file": "backgrounds/teaser-road.png",
+      "export_file": "campaign/posters/01-road.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-02-gateway",
+      "format": "4:5",
+      "headline": "ما وراء المسار؟",
+      "copy": "كم مكاناً جميلاً ما زال ينتظر أن تكتشفه؟ نقترب بتجربة جديدة تحتفي بفضولك نحو وجهات اليمن. أخبرنا: أي وجهة تتمنى زيارتها؟",
+      "visual_direction": "بوابة زمردية تطل على وادٍ يمني؛ سؤال يفتح باب التفاعل.",
+      "source_file": "backgrounds/teaser-gateway.png",
+      "export_file": "campaign/posters/02-gateway.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-03-globe",
+      "format": "4:5",
+      "headline": "وجهتك لم تُكتشف بعد",
+      "copy": "وجهات كثيرة، وحكايات أكثر. مسار يقترب… لتبدأ حكاية اكتشاف جديدة. هل أنت مستعد؟",
+      "visual_direction": "كرة زجاجية زمردية بتضاريس ومسارات؛ تمهيد بصري للكشف.",
+      "source_file": "backgrounds/teaser-globe.png",
+      "export_file": "campaign/posters/03-globe.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "reveal-04",
+      "format": "4:5",
+      "headline": "اكتشف مسار",
+      "copy": "حان وقت بداية حكاية جديدة. تعرّف على مسار، المنصة الرقمية لاكتشاف الوجهات اليمنية. ابدأ من الموقع واستكشف التجربة.",
+      "visual_direction": "إعادة استخدام اتجاه الكرة الزجاجية بعد التأكد من جاهزية الموقع وإضافة رابط الإطلاق.",
+      "source_file": "backgrounds/teaser-globe.png",
+      "export_file": "campaign/posters/03-globe.svg",
+      "status": "planned"
+    },
+    {
+      "id": "teaser-04-phone",
+      "format": "4:5",
+      "headline": "تجربة جديدة تقترب",
+      "copy": "تخيل أن تبدأ رحلتك القادمة من شاشة واحدة. مسار يقترب ليمنح اكتشاف الوجهات اليمنية بداية مختلفة. ماذا تتمنى أن تجد؟",
+      "visual_direction": "هاتف ذكي بإطار زمردي يوحي بتجربة رقمية قادمة، مع شعار مسار والنص العربي كطبقات مستقلة.",
+      "source_file": "campaign/posters/04-phone.svg",
+      "export_file": "campaign/posters/04-phone.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-05-discover",
+      "format": "4:5",
+      "headline": "كم مكاناً لم تكتشفه؟",
+      "copy": "كم مكاناً جميلاً ما زال ينتظر أن تكتشفه؟ قد تكون وجهتك القادمة أقرب مما تتخيل.",
+      "visual_direction": "عدسة مكبرة تكشف تضاريس ووجهة رمزية، مع الحفاظ على التدرج الأخضر.",
+      "source_file": "campaign/posters/05-discover.svg",
+      "export_file": "campaign/posters/05-discover.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-06-route",
+      "format": "4:5",
+      "headline": "كل الطرق تقود إلى مسار",
+      "copy": "من مدينة إلى أخرى، ومن حكاية إلى وجهة… غدًا نقترب خطوة من الكشف عن مسار.",
+      "visual_direction": "خريطة تجريدية ومسارات منقطة وعلامات مواقع بثلاث نقاط ارتكاز.",
+      "source_file": "campaign/posters/06-route.svg",
+      "export_file": "campaign/posters/06-route.svg",
+      "status": "needs-approval"
+    }
+  ],
+  "formats": [
+    "4:5",
+    "1:1",
+    "9:16"
+  ],
+  "qa": {
+    "brand": false,
+    "logo": false,
+    "arabic": false,
+    "dimensions": false,
+    "claims": false,
+    "contrast": false
+  },
+  "background_assets": [
+    {
+      "id": "road",
+      "name": "طريق الحكاية",
+      "file": "backgrounds/teaser-road.png",
+      "status": "approved"
+    },
+    {
+      "id": "gateway",
+      "name": "بوابة الاكتشاف",
+      "file": "backgrounds/teaser-gateway.png",
+      "status": "approved"
+    },
+    {
+      "id": "globe",
+      "name": "عالم المسارات",
+      "file": "backgrounds/teaser-globe.png",
+      "status": "approved"
+    }
+  ],
+  "poster_exports": [
+    {
+      "asset": "road",
+      "format": "4:5",
+      "file": "campaign/posters/01-road.svg"
+    },
+    {
+      "asset": "road",
+      "format": "1:1",
+      "file": "campaign/posters/road-square.svg"
+    },
+    {
+      "asset": "road",
+      "format": "9:16",
+      "file": "campaign/posters/road-story.svg"
+    },
+    {
+      "asset": "gateway",
+      "format": "4:5",
+      "file": "campaign/posters/02-gateway.svg"
+    },
+    {
+      "asset": "gateway",
+      "format": "1:1",
+      "file": "campaign/posters/gateway-square.svg"
+    },
+    {
+      "asset": "gateway",
+      "format": "9:16",
+      "file": "campaign/posters/gateway-story.svg"
+    },
+    {
+      "asset": "globe",
+      "format": "4:5",
+      "file": "campaign/posters/03-globe.svg"
+    },
+    {
+      "asset": "globe",
+      "format": "1:1",
+      "file": "campaign/posters/globe-square.svg"
+    },
+    {
+      "asset": "globe",
+      "format": "9:16",
+      "file": "campaign/posters/globe-story.svg"
+    },
+    {
+      "asset": "phone",
+      "format": "4:5",
+      "file": "campaign/posters/04-phone.svg"
+    },
+    {
+      "asset": "phone",
+      "format": "1:1",
+      "file": "campaign/posters/04-phone-square.svg"
+    },
+    {
+      "asset": "phone",
+      "format": "9:16",
+      "file": "campaign/posters/04-phone-story.svg"
+    },
+    {
+      "asset": "discover",
+      "format": "4:5",
+      "file": "campaign/posters/05-discover.svg"
+    },
+    {
+      "asset": "discover",
+      "format": "1:1",
+      "file": "campaign/posters/05-discover-square.svg"
+    },
+    {
+      "asset": "discover",
+      "format": "9:16",
+      "file": "campaign/posters/05-discover-story.svg"
+    },
+    {
+      "asset": "route",
+      "format": "4:5",
+      "file": "campaign/posters/06-route.svg"
+    },
+    {
+      "asset": "route",
+      "format": "1:1",
+      "file": "campaign/posters/06-route-square.svg"
+    },
+    {
+      "asset": "route",
+      "format": "9:16",
+      "file": "campaign/posters/06-route-story.svg"
+    }
+  ],
+  "png_export": {
+    "available": true,
+    "method": "Browser canvas export from campaign/posters/index.html",
+    "dimensions": [
+      "1080x1350",
+      "1080x1080",
+      "1080x1920"
+    ],
+    "persisted_in_repository": false,
+    "review_required": true
+  }
+}
