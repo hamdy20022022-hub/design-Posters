@@ -11,7 +11,7 @@
     "القصص التفاعلية"
   ],
   "launch_date": null,
-  "approval_note": "لم يتم تأكيد موعد الإطلاق أو موافقة صاحب الحملة؛ لا تنشر مواد الكشف قبل الاعتماد.",
+  "approval_note": "لم يتم تأكيد موعد الإطلاق أو موافقة صاحب الحملة؛ لا تنشر مواد الكشف قبل الاعتماد. البوسترات الستة في حالة مراجعة، وليست معتمدة للنشر.",
   "assets": [
     {
       "id": "teaser-01-road",
@@ -52,6 +52,36 @@
       "source_file": "backgrounds/teaser-globe.png",
       "export_file": "campaign/posters/03-globe.svg",
       "status": "planned"
+    },
+    {
+      "id": "teaser-04-phone",
+      "format": "4:5",
+      "headline": "تجربة جديدة تقترب",
+      "copy": "تخيل أن تبدأ رحلتك القادمة من شاشة واحدة. مسار يقترب ليمنح اكتشاف الوجهات اليمنية بداية مختلفة. ماذا تتمنى أن تجد؟",
+      "visual_direction": "هاتف ذكي بإطار زمردي يوحي بتجربة رقمية قادمة، مع شعار مسار والنص العربي كطبقات مستقلة.",
+      "source_file": "campaign/posters/04-phone.svg",
+      "export_file": "campaign/posters/04-phone.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-05-discover",
+      "format": "4:5",
+      "headline": "كم مكاناً لم تكتشفه؟",
+      "copy": "كم مكاناً جميلاً ما زال ينتظر أن تكتشفه؟ قد تكون وجهتك القادمة أقرب مما تتخيل.",
+      "visual_direction": "عدسة مكبرة تكشف تضاريس ووجهة رمزية، مع الحفاظ على التدرج الأخضر.",
+      "source_file": "campaign/posters/05-discover.svg",
+      "export_file": "campaign/posters/05-discover.svg",
+      "status": "needs-approval"
+    },
+    {
+      "id": "teaser-06-route",
+      "format": "4:5",
+      "headline": "كل الطرق تقود إلى مسار",
+      "copy": "من مدينة إلى أخرى، ومن حكاية إلى وجهة… غدًا نقترب خطوة من الكشف عن مسار.",
+      "visual_direction": "خريطة تجريدية ومسارات منقطة وعلامات مواقع بثلاث نقاط ارتكاز.",
+      "source_file": "campaign/posters/06-route.svg",
+      "export_file": "campaign/posters/06-route.svg",
+      "status": "needs-approval"
     }
   ],
   "formats": [
@@ -132,6 +162,51 @@
       "asset": "globe",
       "format": "9:16",
       "file": "campaign/posters/globe-story.svg"
+    },
+    {
+      "asset": "phone",
+      "format": "4:5",
+      "file": "campaign/posters/04-phone.svg"
+    },
+    {
+      "asset": "phone",
+      "format": "1:1",
+      "file": "campaign/posters/04-phone-square.svg"
+    },
+    {
+      "asset": "phone",
+      "format": "9:16",
+      "file": "campaign/posters/04-phone-story.svg"
+    },
+    {
+      "asset": "discover",
+      "format": "4:5",
+      "file": "campaign/posters/05-discover.svg"
+    },
+    {
+      "asset": "discover",
+      "format": "1:1",
+      "file": "campaign/posters/05-discover-square.svg"
+    },
+    {
+      "asset": "discover",
+      "format": "9:16",
+      "file": "campaign/posters/05-discover-story.svg"
+    },
+    {
+      "asset": "route",
+      "format": "4:5",
+      "file": "campaign/posters/06-route.svg"
+    },
+    {
+      "asset": "route",
+      "format": "1:1",
+      "file": "campaign/posters/06-route-square.svg"
+    },
+    {
+      "asset": "route",
+      "format": "9:16",
+      "file": "campaign/posters/06-route-story.svg"
     }
   ],
   "png_export": {
