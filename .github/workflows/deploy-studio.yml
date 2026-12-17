@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - "studio/**"
+      - "campaign/**"
+      - "campaign-ready/**"
+      - "backgrounds/**"
       - "index.html"
       - ".github/workflows/deploy-studio.yml"
   workflow_dispatch:
