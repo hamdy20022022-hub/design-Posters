@@ -113,34 +113,61 @@ $('exportJson').onclick=()=>{const data={campaign:readBrief(),sequence,assets,ap
 $('exportCsv').onclick=()=>{const rows=[['stage','title','copy','visual_direction','formats','status'],...assets.map(a=>[a.stage,a.title,a.copy,a.visual,a.formats,a.status])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('masar-campaign-assets.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))};
 const canvas=$('poster'),ctx=canvas.getContext('2d');const sizes={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],wide:[1920,1080]};
 function wrap(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='right';let words=text.split(/\s+/),line='',lines=[];for(const word of words){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);lines.slice(0,5).forEach((l,i)=>ctx.fillText(l,x,y+i*lh))}
+const assetRoot='https://hamdy20022022-hub.github.io/design-Posters/';
 const posterBackgrounds={
- road:{src:'../backgrounds/teaser-road.png',headline:'أين تبدأ الحكاية',sub:'وجهتك القادمة أقرب مما تتخيل',eyebrow:'تجربة جديدة لاكتشاف الوجهات اليمنية'},
- gateway:{src:'../backgrounds/teaser-gateway.png',headline:'ما وراء المسار',sub:'اكتشف عالماً من الوجهات اليمنية',eyebrow:'هناك تجربة جديدة تقترب'},
- globe:{src:'../backgrounds/teaser-globe.png',headline:'وجهتك لم تُكتشف',sub:'اقترب موعد اكتشاف مسار',eyebrow:'رحلتك القادمة تبدأ من هنا'}
+ road:{src:assetRoot+'backgrounds/teaser-road.png',headline:'أين تبدأ الحكاية',sub:'وجهتك القادمة أقرب مما تتخيل',eyebrow:'تجربة جديدة لاكتشاف الوجهات اليمنية',align:'right'},
+ gateway:{src:assetRoot+'backgrounds/teaser-gateway.png',headline:'ما وراء المسار',sub:'اكتشف عالماً من الوجهات اليمنية',eyebrow:'هناك تجربة جديدة تقترب',align:'left'},
+ globe:{src:assetRoot+'backgrounds/teaser-globe.png',headline:'وجهتك لم تُكتشف',sub:'اقترب موعد اكتشاف مسار',eyebrow:'عالم من الوجهات بانتظارك',align:'right'}
 };
 const loadedBackgrounds={};
-Object.entries(posterBackgrounds).forEach(([key,item])=>{const img=new Image();img.onload=()=>drawPoster();img.onerror=()=>{$('posterImageStatus').textContent='تعذر تحميل الخلفية: '+item.src};img.src=item.src;loadedBackgrounds[key]=img});
-const masarLogo=new Image();masarLogo.src='../campaign-ready/official-logo-white.png';masarLogo.onload=()=>drawPoster();
-function drawCover(img,w,h){const scale=Math.max(w/img.width,h/img.height),sw=img.width*scale,sh=img.height*scale;ctx.drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh)}
+function loadCampaignImage(src,onload,onerror){
+ const img=new Image();img.crossOrigin='anonymous';
+ img.onload=()=>onload&&onload(img);
+ img.onerror=()=>onerror&&onerror(img);
+ img.src=src;return img;
+}
+Object.entries(posterBackgrounds).forEach(([key,item])=>{
+ loadedBackgrounds[key]=loadCampaignImage(item.src,()=>{drawPoster();$('posterImageStatus').textContent='تم تحميل الخلفية الأصلية: '+key;},()=>{
+  const fallback='https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/backgrounds/teaser-'+(key==='road'?'road':key==='gateway'?'gateway':'globe')+'.png';
+  if(loadedBackgrounds[key].src!==fallback){loadedBackgrounds[key]=loadCampaignImage(fallback,()=>{drawPoster();$('posterImageStatus').textContent='تم تحميل الخلفية الأصلية من المستودع.';},()=>{$('posterImageStatus').textContent='تعذر تحميل الخلفية '+key+'؛ تحقق من الاتصال ثم أعد تحميل الصفحة.';});}
+ });
+});
+const masarLogo=loadCampaignImage(assetRoot+'campaign-ready/official-logo-white.png',()=>drawPoster(),()=>{
+ loadCampaignImage('https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/campaign-ready/official-logo-white.png',()=>drawPoster(),()=>{});
+});
+function drawCover(img,w,h){
+ if(!img||!img.complete||!img.naturalWidth)return false;
+ const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=img.naturalWidth*scale,sh=img.naturalHeight*scale;
+ ctx.drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh);return true;
+}
+function wrapPosterText(text,x,y,maxWidth,lineHeight,font,color,align,maxLines=3){
+ ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.direction='rtl';
+ const words=String(text||'').trim().split(/\\s+/).filter(Boolean);let line='',lines=[];
+ for(const word of words){const candidate=line?line+' '+word:word;if(ctx.measureText(candidate).width>maxWidth&&line){lines.push(line);line=word}else line=candidate}
+ if(line)lines.push(line);
+ lines.slice(0,maxLines).forEach((value,index)=>ctx.fillText(value,x,y+index*lineHeight));
+}
 function drawPoster(){
  const [w,h]=sizes[$('format').value];canvas.width=w;canvas.height=h;
- const key=$('template').value,background=loadedBackgrounds[key],scale=Math.min(w/1080,h/1350);
+ const key=$('template').value,item=posterBackgrounds[key]||posterBackgrounds.road;
+ const background=loadedBackgrounds[key],scale=Math.min(w/1080,h/1350),align=item.align||'right';
+ const x=align==='right'?w*.86:w*.14;
  ctx.fillStyle='#17634e';ctx.fillRect(0,0,w,h);
- if(background&&background.complete&&background.naturalWidth)drawCover(background,w,h);
- // A restrained emerald veil keeps the generated art inside Masar's green identity.
- ctx.fillStyle='rgba(7,54,43,.20)';ctx.fillRect(0,0,w,h);
- // Protect logo and headline with soft gradients rather than opaque text panels.
- let top=ctx.createLinearGradient(0,0,0,h*.34);top.addColorStop(0,'rgba(5,42,34,.62)');top.addColorStop(1,'rgba(5,42,34,0)');ctx.fillStyle=top;ctx.fillRect(0,0,w,h*.34);
- let bottom=ctx.createLinearGradient(0,h*.48,0,h);bottom.addColorStop(0,'rgba(5,42,34,0)');bottom.addColorStop(.38,'rgba(5,42,34,.48)');bottom.addColorStop(1,'rgba(5,42,34,.88)');ctx.fillStyle=bottom;ctx.fillRect(0,h*.48,w,h*.52);
- if(masarLogo.complete&&masarLogo.naturalWidth){const lw=w*.27,lh=lw*masarLogo.height/masarLogo.width;ctx.drawImage(masarLogo,(w-lw)/2,h*.045,lw,lh)}
- ctx.save();ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='rgba(255,255,255,.96)';
- ctx.font='600 '+Math.max(20,25*scale)+'px "Readex Pro"';ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=12*scale;
- wrapCenter($('posterEyebrow').value,w/2,h*.245,w*.82,34*scale,'600 '+Math.max(20,25*scale)+'px "Readex Pro"','#f0f6f1');
- const headY=h*.705;wrapCenter($('posterHeadline').value,w/2,headY,w*.86,Math.max(68,82*scale),'800 '+Math.max(48,70*scale)+'px "Readex Pro"','#fff');
- wrapCenter($('posterSub').value,w/2,headY+Math.max(105,118*scale),w*.82,Math.max(38,45*scale),'500 '+Math.max(24,30*scale)+'px "Readex Pro"','#eaf3ed');
+ drawCover(background,w,h);
+ ctx.fillStyle='rgba(7,54,43,.13)';ctx.fillRect(0,0,w,h);
+ let top=ctx.createLinearGradient(0,0,0,h*.34);top.addColorStop(0,'rgba(5,42,34,.58)');top.addColorStop(1,'rgba(5,42,34,0)');ctx.fillStyle=top;ctx.fillRect(0,0,w,h*.34);
+ let bottom=ctx.createLinearGradient(0,h*.40,0,h);bottom.addColorStop(0,'rgba(5,42,34,0)');bottom.addColorStop(.34,'rgba(5,42,34,.42)');bottom.addColorStop(1,'rgba(5,42,34,.82)');ctx.fillStyle=bottom;ctx.fillRect(0,h*.40,w,h*.60);
+ if(masarLogo.complete&&masarLogo.naturalWidth){const lw=w*.19,lh=lw*masarLogo.naturalHeight/masarLogo.naturalWidth;ctx.drawImage(masarLogo,(w-lw)/2,h*.055,lw,lh)}
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.34)';ctx.shadowBlur=10*scale;
+ wrapPosterText($('posterEyebrow').value,x,h*.275,w*.68,32*scale,'600 '+Math.max(20,24*scale)+'px "Readex Pro"','#d9f3e5',align,2);
+ ctx.shadowBlur=0;ctx.strokeStyle='rgba(169,227,194,.95)';ctx.lineWidth=4*scale;ctx.lineCap='round';ctx.beginPath();
+ if(align==='right'){ctx.moveTo(w*.68,h*.325);ctx.lineTo(w*.82,h*.325)}else{ctx.moveTo(w*.18,h*.325);ctx.lineTo(w*.32,h*.325)}ctx.stroke();
+ wrapPosterText($('posterHeadline').value,x,h*.445,w*.68,96*scale,'800 '+Math.max(54,82*scale)+'px "Readex Pro"','#fff',align,3);
+ wrapPosterText($('posterSub').value,x,h*.625,w*.68,43*scale,'500 '+Math.max(24,28*scale)+'px "Readex Pro"','#eaf3ed',align,3);
  ctx.restore();
- const fy=h*.93;ctx.save();ctx.strokeStyle='rgba(255,255,255,.52)';ctx.lineWidth=2*scale;ctx.beginPath();ctx.moveTo(w*.07,fy);ctx.lineTo(w*.93,fy);ctx.stroke();
- ctx.fillStyle='#fff';ctx.font='600 '+Math.max(18,23*scale)+'px "Readex Pro"';ctx.textAlign='center';ctx.direction='ltr';ctx.fillText($('posterFooter').value,w/2,fy+8*scale);ctx.restore();
+ const fy=h*.885;ctx.save();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2*scale;ctx.beginPath();ctx.moveTo(w*.07,fy);ctx.lineTo(w*.93,fy);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.font='600 '+Math.max(18,22*scale)+'px "Readex Pro"';ctx.textAlign='left';ctx.direction='ltr';ctx.fillText($('posterFooter').value||'masar-ym.vercel.app',w*.14,fy+48*scale);
+ ctx.textAlign='right';ctx.direction='rtl';ctx.font='600 '+Math.max(18,22*scale)+'px "Readex Pro"';ctx.fillText('اكتشف مساراً جديداً',w*.86,fy+48*scale);ctx.restore();
 }
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;limitHeadline();drawPoster()}
 $('template').addEventListener('change',selectCampaignBackground);
