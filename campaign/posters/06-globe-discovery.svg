@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+<title id="title">عالم من الاكتشاف — مسار</title><desc id="desc">العالم أقرب مما تتخيل. وجهات وتجارب تنتظرك مع مسار.</desc>
+<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#042b22" stop-opacity=".62"/><stop offset=".34" stop-color="#042b22" stop-opacity="0"/><stop offset=".58" stop-color="#042b22" stop-opacity=".22"/><stop offset="1" stop-color="#03251d" stop-opacity=".88"/></linearGradient></defs>
+<image xlink:href="../../backgrounds/globe-discovery.png" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+<rect width="1080" height="1350" fill="url(#shade)"/>
+<image xlink:href="../../campaign-ready/official-logo-white.png" x="425" y="66" width="230" height="95" preserveAspectRatio="xMidYMid meet"/>
+<g font-family="'Readex Pro',Tahoma,sans-serif" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" fill="#fff">
+<text x="540" y="875" font-size="78" font-weight="800">العالم أقرب</text>
+<text x="540" y="965" font-size="78" font-weight="800">مما تتخيل</text>
+<path d="M455 1018 H625" stroke="#d8b36d" stroke-width="4" stroke-linecap="round"/>
+<text x="540" y="1090" font-size="32" font-weight="500" fill="#f0f5f1">وجهات وتجارب تنتظرك مع مسار.</text>
+</g>
+<path d="M76 1195 H1004" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+<text x="540" y="1260" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#fff" direction="ltr">masar-ym.vercel.app</text>
+</svg>
