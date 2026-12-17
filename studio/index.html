@@ -129,8 +129,11 @@ const posterBackgrounds={
 const loadedBackgrounds={};
 Object.entries(posterBackgrounds).forEach(([key,item])=>{const img=new Image();img.onload=()=>drawPoster();img.onerror=()=>{$('posterImageStatus').textContent='تعذر تحميل الخلفية: '+item.src};img.src=item.src;loadedBackgrounds[key]=img});
 const masarLogo=new Image();masarLogo.src='../campaign-ready/official-logo-white.png';masarLogo.onload=()=>drawPoster();
-const backgroundDefaults={road:{zoom:1,x:0,y:0},gateway:{zoom:1,x:0,y:0},globe:{zoom:1.1,x:0,y:-10}};
-const backgroundAdjustments=JSON.parse(localStorage.getItem('masar-poster-background-adjustments-v1')||'null')||structuredClone(backgroundDefaults);
+const backgroundDefaults={road:{zoom:1,x:0,y:0},gateway:{zoom:1,x:0,y:0},globe:{zoom:1.1,x:0,y:-20}};
+const savedBackgroundAdjustments=JSON.parse(localStorage.getItem('masar-poster-background-adjustments-v1')||'null');
+const backgroundAdjustments=savedBackgroundAdjustments||structuredClone(backgroundDefaults);
+// ترحيل الإعداد الافتراضي السابق للكرة إلى الموضع الأعلى الجديد، مع الاحتفاظ بأي ضبط يدوي مختلف.
+if(savedBackgroundAdjustments?.globe?.zoom===1.1&&savedBackgroundAdjustments?.globe?.y===-10&&savedBackgroundAdjustments?.globe?.x===0){backgroundAdjustments.globe={zoom:1.1,x:0,y:-20};localStorage.setItem('masar-poster-background-adjustments-v1',JSON.stringify(backgroundAdjustments));}
 function currentBackgroundAdjustment(){return backgroundAdjustments[$('template').value]||{zoom:1,x:0,y:0}}
 function updateBackgroundControls(){const a=currentBackgroundAdjustment();$('backgroundZoom').value=Math.round(a.zoom*100);$('backgroundX').value=a.x;$('backgroundY').value=a.y;$('backgroundZoomValue').textContent=Math.round(a.zoom*100)+'%';$('backgroundXValue').textContent=a.x;$('backgroundYValue').textContent=a.y}
 function saveBackgroundAdjustment(){const key=$('template').value;backgroundAdjustments[key]={zoom:Number($('backgroundZoom').value)/100,x:Number($('backgroundX').value),y:Number($('backgroundY').value)};localStorage.setItem('masar-poster-background-adjustments-v1',JSON.stringify(backgroundAdjustments));updateBackgroundControls();drawPoster()}
