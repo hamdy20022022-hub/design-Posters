@@ -121,14 +121,15 @@ $('exportJson').onclick=()=>{const data={campaign:readBrief(),sequence,assets,ap
 $('exportCsv').onclick=()=>{const rows=[['stage','title','copy','visual_direction','formats','status'],...assets.map(a=>[a.stage,a.title,a.copy,a.visual,a.formats,a.status])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('masar-campaign-assets.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))};
 const canvas=$('poster'),ctx=canvas.getContext('2d');const sizes={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],wide:[1920,1080]};
 function wrap(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='right';let words=text.split(/\s+/),line='',lines=[];for(const word of words){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);lines.slice(0,5).forEach((l,i)=>ctx.fillText(l,x,y+i*lh))}
+const campaignAssetRoot='https://raw.githubusercontent.com/hamdy20022022-hub/design-Posters/main/';
 const posterBackgrounds={
- windows:{src:'../backgrounds/teaser-road.png',headline:'خطوتك الأولى',sub:'دع مسار يقرّب لك وجهتك القادمة.',eyebrow:'كل رحلة عظيمة تبدأ باكتشاف'},
- emerald:{src:'../backgrounds/teaser-gateway.png',headline:'افتح آفاقك',sub:'اكتشف وجهات وتجارب لم تعرفها من قبل.',eyebrow:'وراء كل باب حكاية جديدة'},
- socotra:{src:'../backgrounds/teaser-globe.png',headline:'العالم أقرب',sub:'مسار يفتح لك طريقاً لاكتشاف أماكن جديدة.',eyebrow:'وجهات كثيرة… وتجربة واحدة تجمعها'},
- woven:{src:'../backgrounds/teaser-road.png',headline:'حكايتك تنتظرك',sub:'ابدأ رحلة اكتشافك مع مسار.',eyebrow:'لا تكتفِ بالمشاهدة… اكتشف بنفسك'}
+ windows:{src:campaignAssetRoot+'hf_20261217_091319_706cb6e9228df589a48c05948dd8d78a6c1095271f9587fddde9e7223a8ef7d1_0e42e746-0433-4db6-9943-45324b496848.png',headline:'انتهى البحث',sub:'وبدأ الاكتشاف… وجهتك القادمة أقرب مما تتخيل',eyebrow:'كل ما تحتاجه لبداية اكتشاف جديد'},
+ emerald:{src:campaignAssetRoot+'hf_20261217_092017_7912206f994d0fd407f75e0d1892b650cd6294fc4e1eeee1d855be92e4f07506_ad2c273c-9253-49ff-9a10-a9c6cb46d806.png',headline:'مفتاح وجهتك القادمة',sub:'افتح باباً جديداً لاكتشاف الوجهات اليمنية',eyebrow:'كل رحلة تبدأ بخطوة… ومفتاح'},
+ socotra:{src:campaignAssetRoot+'hf_20261217_092642_4d46b698-d44c-450f-9baa-f17c42d8155f.6c82daaa24a3a77e01a567ef61c0a446fc804849318226d08aa1515949439d2d.png',headline:'وجهات تستحق الاكتشاف',sub:'رحلتك القادمة تبدأ من هنا… مع مسار',eyebrow:'اكتشف جمال اليمن بطريقتك'},
+ woven:{src:campaignAssetRoot+'hf_20261217_092424_95d61424478cabf05256ef40a898123214a20a9492eb11002498eb1e1eed13a6_7591f5ae-9402-42d0-bd96-23453f06c590.png',headline:'افتح نافذة جديدة',sub:'على وجهات وتجارب يمنية تستحق الاكتشاف',eyebrow:'دع العالم يتّسع أمامك'}
 };
 const loadedBackgrounds={};
-Object.entries(posterBackgrounds).forEach(([key,item])=>{const img=new Image();img.onload=()=>drawPoster();img.onerror=()=>{$('posterImageStatus').textContent='تعذر تحميل الصورة: '+item.src};img.src=item.src;loadedBackgrounds[key]=img});
+Object.entries(posterBackgrounds).forEach(([key,item])=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{drawPoster();$('posterImageStatus').textContent='تم تحميل الخلفيات الأربع الجديدة من Higgsfield.'};img.onerror=()=>{$('posterImageStatus').textContent='تعذر تحميل صورة Higgsfield: '+item.src};img.src=item.src;loadedBackgrounds[key]=img});
 const masarLogo=new Image();masarLogo.src='../campaign-ready/official-logo-white.png';masarLogo.onload=()=>drawPoster();
 function drawCover(img,w,h,x=0,y=0){if(!img||!img.complete||!img.naturalWidth)return;const scale=Math.max(w/img.width,h/img.height),sw=img.width*scale,sh=img.height*scale;ctx.drawImage(img,x+(w-sw)/2,y+(h-sh)/2,sw,sh)}
 function drawPoster(){
@@ -138,10 +139,10 @@ function drawPoster(){
  if(background&&background.complete&&background.naturalWidth)drawCover(background,w,h);
  const shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,'rgba(3,29,23,.48)');shade.addColorStop(.40,'rgba(3,37,27,.16)');shade.addColorStop(1,'rgba(3,29,23,.88)');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
  if(masarLogo.complete&&masarLogo.naturalWidth){const lw=w*.19,lh=lw*masarLogo.height/masarLogo.width;ctx.drawImage(masarLogo,(w-lw)/2,h*.055,lw,lh)}
- ctx.save();ctx.textAlign='right';ctx.direction='rtl';ctx.shadowColor='rgba(0,0,0,.38)';ctx.shadowBlur=10*scale;
- wrap($('posterEyebrow').value,w*.86,h*.30,w*.72,34*scale,'600 '+Math.max(20,25*scale)+'px "Readex Pro"','#d9f3e5');
- const headY=h*.47;wrap($('posterHeadline').value,w*.86,headY,w*.78,Math.max(68,82*scale),'800 '+Math.max(48,70*scale)+'px "Readex Pro"','#fff');
- wrap($('posterSub').value,w*.86,headY+Math.max(125,145*scale),w*.74,Math.max(38,45*scale),'500 '+Math.max(24,30*scale)+'px "Readex Pro"','#e1f1e8');
+ ctx.save();ctx.textAlign='center';ctx.direction='rtl';ctx.shadowColor='rgba(0,0,0,.38)';ctx.shadowBlur=10*scale;
+ wrapCenter($('posterEyebrow').value,w/2,h*.635,w*.82,34*scale,'600 '+Math.max(20,25*scale)+'px "Readex Pro"','#d9f3e5');
+ wrapCenter($('posterHeadline').value,w/2,h*.715,w*.86,Math.max(68,82*scale),'800 '+Math.max(48,70*scale)+'px "Readex Pro"','#fff');
+ wrapCenter($('posterSub').value,w/2,h*.815,w*.82,Math.max(38,45*scale),'500 '+Math.max(24,30*scale)+'px "Readex Pro"','#e1f1e8');
  ctx.restore();
  const fy=h*.89;ctx.save();ctx.strokeStyle='rgba(255,255,255,.52)';ctx.lineWidth=2*scale;ctx.beginPath();ctx.moveTo(w*.07,fy);ctx.lineTo(w*.93,fy);ctx.stroke();
  ctx.fillStyle='#fff';ctx.font='600 '+Math.max(18,23*scale)+'px "Readex Pro"';ctx.textAlign='right';ctx.direction='rtl';ctx.fillText($('posterFooter').value,w*.93,fy+42*scale);ctx.restore();
@@ -149,7 +150,7 @@ function drawPoster(){
 function selectCampaignBackground(){const item=posterBackgrounds[$('template').value];if(!item)return;$('posterHeadline').value=item.headline;$('posterSub').value=item.sub;$('posterEyebrow').value=item.eyebrow;limitHeadline();drawPoster()}
 document.querySelectorAll('[data-poster-template]').forEach(btn=>btn.addEventListener('click',()=>{$('template').value=btn.dataset.posterTemplate;selectCampaignBackground();document.querySelector('.preview-layout').scrollIntoView({behavior:'smooth',block:'start'});toast('تم فتح التصميم في مساحة المعاينة') }));
 $('template').addEventListener('change',selectCampaignBackground);
-$('posterImageStatus').textContent='تم ربط الخلفيات الأربع بالمصمم؛ بما فيها الصورة الرابعة التي أُعيدت للإنتاج، وجميعها قابلة للتعديل والتصدير.';
+$('posterImageStatus').textContent='يتم تحميل صور Higgsfield الأربع: بوابة الاكتشاف، المفتاح، سقطرى، والنسيج المعماري.';
 function wrapCenter(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';ctx.direction='rtl';const words=String(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,x,y+i*lh))}
 
 function limitHeadline(){const el=$('posterHeadline');const words=el.value.trim().split(/\s+/).filter(Boolean);if(words.length>3)el.value=words.slice(0,3).join(' ');$('headlineCount').textContent=el.value.trim()?el.value.trim().split(/\s+/).filter(Boolean).length+' / 3 كلمات':'3 كلمات كحد أقصى'}
