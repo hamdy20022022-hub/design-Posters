@@ -15,7 +15,8 @@ Before creating any poster or image prompt, read:
 Create teaser and launch-awareness marketing for Masar BEFORE the website is publicly launched. The poster sells curiosity about the platform, not a specific Yemeni destination. Do not default to generic landscapes, heritage, Socotra, mountains, coasts or generic tourism imagery.
 
 ## Binding reference set
-- **Higgsfield image style references:** four PNGs in the repository root beginning `hf_20261217_`. Their exact filenames are enumerated in `docs/higgsfield-style-guide.md`. Inspect all four; use them as the primary image-generation style reference.
+- **Primary Higgsfield style references:** exactly the eight Masar poster artworks generated with Higgsfield. Do not substitute the four older/source posters or the separate four root-level PNGs. Their exact repository paths must be registered in the campaign asset index; do not guess membership from filenames.
+- **Secondary brand/layout references:** four original JPGs in `مجلد جديد/` may be consulted only for logo, Arabic type hierarchy and footer details; they are not the visual style authority.
 - **Finished poster/brand references:** four original JPGs in `مجلد جديد/`. They govern logo placement, typography, hierarchy, green campaign identity, route/pin language and footer.
 - **Official logo:** `campaign-ready/official-logo-white.png`, composited as a separate layer.
 
