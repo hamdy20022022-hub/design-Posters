@@ -89,7 +89,7 @@
 | بوابة الاكتشاف | `campaign/posters/02-gateway.svg` | `campaign/posters/gateway-square.svg` | `campaign/posters/gateway-story.svg` |
 | عالم المسارات | `campaign/posters/03-globe.svg` | `campaign/posters/globe-square.svg` | `campaign/posters/globe-story.svg` |
 
-الملفات الحالية SVG قابلة للتحرير والتكبير، وتستدعي صور الخلفيات والشعار من المستودع. يجب تصدير PNG لكل منصة بعد مراجعة العرض الفعلي.
+الملفات الحالية SVG قابلة للتحرير والتكبير، وتستدعي صور الخلفيات والشعار من المستودع. يتيح معرض البوسترات تنزيل PNG لكل منصة من المتصفح؛ راجع العرض الفعلي قبل النشر. ملفات PNG الناتجة محلياً لا تُحفظ تلقائياً في المستودع.
 
 ## 6. قائمة الاعتماد قبل النشر
 
