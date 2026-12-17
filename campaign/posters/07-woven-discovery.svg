@@ -1,35 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
-<title id="title">انظر أبعد واكتشف أكثر</title><desc id="desc">بوستر تشويقي برمز العدسة المكبرة ضمن هوية مسار الخضراء الموحدة.</desc>
+<title id="title">اكتشف ما وراء الصورة</title><desc id="desc">التصميم الرابع المعاد للإنتاج ضمن نفس أسلوب الطريق والبوابة والكرة: صورة سينمائية، تدرج أخضر، إطار رفيع، شعار مسار وعنوان عربي واضح.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35a66d"/><stop offset=".48" stop-color="#17634e"/><stop offset="1" stop-color="#082f29"/></linearGradient>
- <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031d17" stop-opacity=".18"/><stop offset=".52" stop-color="#03251b" stop-opacity=".16"/><stop offset="1" stop-color="#031d17" stop-opacity=".9"/></linearGradient>
- <radialGradient id="lens"><stop stop-color="#dff5e8" stop-opacity=".22"/><stop offset=".78" stop-color="#b4e7c8" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></radialGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
+ <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031d17" stop-opacity=".48"/><stop offset=".42" stop-color="#03251b" stop-opacity=".18"/><stop offset="1" stop-color="#031d17" stop-opacity=".9"/></linearGradient>
 </defs>
-<rect width="1080" height="1350" fill="url(#bg)"/>
-<circle cx="555" cy="610" r="290" fill="none" stroke="#b7e8c9" stroke-opacity=".12" stroke-width="2"/>
-<circle cx="555" cy="610" r="235" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<path d="M80 0C260 170 790 110 1080 0V260C780 330 300 270 0 380Z" fill="#8bd5a7" opacity=".08"/>
-<g transform="rotate(-13 555 610)">
- <circle cx="555" cy="585" r="210" fill="#d9f3e5" opacity=".12" filter="url(#glow)"/>
- <circle cx="555" cy="585" r="190" fill="url(#lens)" stroke="#fff" stroke-width="19"/>
- <circle cx="555" cy="585" r="165" fill="none" stroke="#d8f2e2" stroke-opacity=".65" stroke-width="3"/>
- <path d="M690 720L835 900" stroke="#fff" stroke-width="66" stroke-linecap="round"/>
- <path d="M690 720L835 900" stroke="#a9e3c2" stroke-width="26" stroke-linecap="round"/>
- <path d="M430 600C490 520 600 500 675 570" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="7" stroke-linecap="round"/>
- <path d="M465 700C520 735 610 735 655 685" fill="none" stroke="#d9f3e5" stroke-opacity=".55" stroke-width="5" stroke-dasharray="9 12"/>
- <circle cx="555" cy="585" r="12" fill="#fff"/>
-</g>
-<path d="M70 70H1010V1280H70Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
-<image xlink:href="../../campaign-ready/official-logo-white.png" x="445" y="90" width="190" height="130" preserveAspectRatio="xMidYMid meet"/>
+<image xlink:href="../../backgrounds/generated/archive-rejected-woven.png" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
 <rect width="1080" height="1350" fill="url(#shade)"/>
-<text x="930" y="380" fill="#d9f3e5" font-family="Readex Pro,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="end" direction="rtl">قد تكون حكايتك القادمة أقرب مما تظن</text>
+<path d="M70 70H1010V1280H70Z" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/>
+<image xlink:href="../../campaign-ready/official-logo-white.png" x="445" y="90" width="190" height="130" preserveAspectRatio="xMidYMid meet"/>
+<text x="930" y="380" fill="#d9f3e5" font-family="Readex Pro,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="end" direction="rtl">كل صورة تخبئ حكاية تستحق الاكتشاف</text>
 <path d="M730 440h150" stroke="#a9e3c2" stroke-width="5" stroke-linecap="round"/>
-<text x="930" y="590" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="76" font-weight="800" text-anchor="end" direction="rtl">انظر أبعد</text>
-<text x="930" y="695" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="76" font-weight="800" text-anchor="end" direction="rtl">واكتشف أكثر</text>
-<text x="930" y="820" fill="#e1f1e8" font-family="Readex Pro,Arial,sans-serif" font-size="27" font-weight="400" text-anchor="end" direction="rtl">مسار يفتح لك زاوية جديدة للاكتشاف</text>
-<rect x="70" y="1190" width="940" height="2" fill="#fff" opacity=".48"/>
-<text x="930" y="1245" fill="#fff" font-family="Readex Pro,Arial,sans-serif" font-size="22" font-weight="600" text-anchor="end" direction="rtl">اكتشف مساراً جديداً</text>
+<text x="930" y="590" fill="#ffffff" font-family="Readex Pro,Arial,sans-serif" font-size="76" font-weight="800" text-anchor="end" direction="rtl">اكتشف ما</text>
+<text x="930" y="695" fill="#ffffff" font-family="Readex Pro,Arial,sans-serif" font-size="76" font-weight="800" text-anchor="end" direction="rtl">وراء الصورة</text>
+<text x="930" y="820" fill="#e1f1e8" font-family="Readex Pro,Arial,sans-serif" font-size="27" font-weight="400" text-anchor="end" direction="rtl">مسار يقربك من تفاصيل وحكايات جديدة</text>
+<rect x="70" y="1190" width="940" height="2" fill="#ffffff" opacity=".48"/>
+<text x="930" y="1245" fill="#ffffff" font-family="Readex Pro,Arial,sans-serif" font-size="22" font-weight="600" text-anchor="end" direction="rtl">اكتشف مساراً جديداً</text>
 <text x="150" y="1245" fill="#d7eee2" font-family="Arial,sans-serif" font-size="20" text-anchor="start">masar-ym.vercel.app</text>
 <text x="930" y="1290" fill="#b9ddca" font-family="Readex Pro,Arial,sans-serif" font-size="16" text-anchor="end" direction="rtl">قريباً</text>
 </svg>
