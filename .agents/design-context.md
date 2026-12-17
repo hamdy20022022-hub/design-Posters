@@ -1,11 +1,15 @@
 # Masar visual design context
 
 ## Canonical reference hierarchy
-1. **Primary style references: exactly the eight Masar poster artworks generated with Higgsfield.** These eight images define the campaign's image-generation style and must be inspected together before new generation. Do not substitute the four older/source poster images or the separate four root-level PNG images for this set.
-2. **Secondary brand/layout references:** the four original JPGs in `مجلد جديد/` may be consulted only for official brand layout details such as logo, Arabic text hierarchy and footer; they are not the primary visual style reference.
-3. **Asset mapping:** the exact repository paths for the eight approved Higgsfield poster images still need to be registered in the campaign asset index. Never infer membership from filenames. Until the eight paths are mapped, do not claim that another group is the approved set.
-
-Read `docs/higgsfield-style-guide.md` and `skills/masar-launch-poster/SKILL.md` before any new campaign design.
+1. **Approved campaign backgrounds: exactly these six files in the repository's root `backgrounds/` directory.** They are the only backgrounds allowed in the poster designer and campaign exports:
+   - `backgrounds/teaser-gateway.png`
+   - `backgrounds/teaser-globe.png`
+   - `backgrounds/teaser-road.png`
+   - `backgrounds/compass-discovery.png`
+   - `backgrounds/globe-discovery.png`
+   - `backgrounds/lighthouse-discovery.png`
+2. Do not load or export images from `backgrounds/generated/`, root-level `hf_*.png` files, older source posters, or any other alternative set as campaign backgrounds.
+3. The four original JPGs, if present in a source folder, are secondary references only for logo, Arabic text hierarchy and footer; never substitute them for the six approved backgrounds.
 
 ## Brand and campaign
 - Brand: Masar / مسار.
@@ -14,24 +18,19 @@ Read `docs/higgsfield-style-guide.md` and `skills/masar-launch-poster/SKILL.md` 
 - Voice: curious, concise, inviting, Arabic-first.
 
 ## Locked finished-poster system
-- Background: green gradient, brighter leaf green in the upper/central field transitioning to deeper emerald/forest green toward the lower area.
-- Primary type and logo color: white.
-- Supporting accent: pale/mint green with limited white line art.
+- Background: use one of the six approved campaign images as a full-bleed image; no decorative frame or border.
 - Logo: centered at top; use `campaign-ready/official-logo-white.png` as a separate image layer.
 - Headline: bold Arabic sans display, centered, white, prominent in the lower third.
 - Supporting copy: smaller, centered, white or pale green.
-- Footer: centered rounded light-green website pill with thin white horizontal rules extending left and right.
-- Graphic language: white line-art icons, location pins, dotted route paths and map motifs.
-- Image treatment: follow the four Higgsfield PNGs for image style; use irregular white dry-brush masks/collage only when the selected original poster composition calls for them.
-- Composition families: photo collage, map + route, tilted smartphone mockup, magnifying-glass photo detail.
-- No decorative frame around the poster.
+- Footer: website address centered near the bottom, with restrained white rules/pill treatment.
+- Keep typography and overlays editable and separate from the background image.
 
 ## Typography
-Use **Readex Pro** for Arabic headlines and supporting copy. Reserve Aref Ruqaa for a deliberate decorative accent only when needed. Do not fall back to Tahoma or browser-default Arabic fonts. Wait for the web font to load before rasterizing Canvas text.
+Use **Readex Pro** for Arabic headlines and supporting copy. Wait for the web font to load before rasterizing Canvas text.
 
 ## Hard exclusions
-- No invented art direction or unrelated palettes/font systems.
-- No default focus on generic Yemeni landscapes, heritage, Socotra, mountains or coastlines.
+- Never use any file outside the six approved `backgrounds/` paths as a poster background.
+- No images from `backgrounds/generated/`, no root-level `hf_*.png`, and no legacy/source poster images as backgrounds.
+- No decorative frame around the poster.
 - No generated Arabic text or generated logo.
 - No fabricated product screenshots or unverified feature claims.
-- Never modify the four original source JPGs or the four root Higgsfield reference PNGs.
