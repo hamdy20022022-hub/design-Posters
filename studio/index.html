@@ -47,19 +47,19 @@
 <div class="panel"><h2>الصور الجديدة المضافة إلى المستودع</h2><p class="muted">اختر صورة لمعاينتها وإضافة العبارة العربية والشعار الرسمي تلقائياً. الصور السابقة باقية كما هي، وأضيفت خمس صور لمرحلة التشويق قبل الكشف.</p><div id="newBackgroundGallery" class="new-gallery"></div></div>
 <div class="panel preview-layout"><div><div class="canvas-wrap"><canvas id="poster" width="1080" height="1350"></canvas></div></div><div class="preview-controls"><div class="panel mini-preview-panel"><h2>معاينة مباشرة أثناء التعديل</h2><canvas id="posterMini" width="360" height="450"></canvas><p class="muted">تبقى المعاينة ظاهرة أثناء تحريك أدوات التعديل وتتحدث فوراً.</p></div>
 <div class="field"><label>خلفية الحملة</label><select id="template"><option value="hf1">01 — بوابة التشويق</option><option value="hf2">02 — الكرة الأرضية</option><option value="hf3">03 — الطريق</option><option value="hf4">04 — البوصلة</option><option value="hf5">05 — عالم الاكتشاف</option><option value="hf6">06 — المنارة</option><option value="new1">إضافة جديدة 01 — تشويق</option><option value="new2">إضافة جديدة 02 — فضول</option><option value="new3">إضافة جديدة 03 — اقتراب</option><option value="new4">إضافة جديدة 04 — اكتشاف</option><optgroup label="الصور الجديدة — 17 تصميمًا إضافيًا"><option value="upload01">12 — وقت الاكتشاف · الساعة الرملية</option><option value="upload02">13 — انظر أبعد · المنظار</option><option value="upload03">14 — خريطة الحكايات</option><option value="upload04">15 — وجهتك في متناولك · الهاتف</option><option value="upload05">16 — طبقات الاكتشاف</option><option value="upload06">17 — للحكاية مذاق آخر · الدلة</option><option value="upload07">18 — أبحر نحو اكتشاف جديد</option><option value="upload08">19 — جذور الحكاية</option><option value="upload09">20 — خطوتك نحو وجهة جديدة</option><option value="upload10">21 — حلّق نحو وجهتك القادمة</option><option value="upload11">22 — اتبع شغفك · أداة الملاحة</option><option value="upload12">23 — كل طريق يحكي حكاية · القلعة</option></optgroup><optgroup label="التشويق قبل الإعلان — 5 تصاميم"><option value="upload13">24 — الباب الموارب</option><option value="upload14">25 — الطريق المضيء</option><option value="upload15">26 — اللوح المغلق</option><option value="upload16">27 — الخيوط الذهبية</option><option value="upload17">28 — الإحداثية المضيئة</option></optgroup></select></div>
-<div class="field"><label>المقاس</label><select id="format"><option value="portrait" selected>عمودي 1080×1350 — منشور إعلاني</option><option value="square">مربع 1080×1080</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option></select></div>
+<div class="field"><label>المقاس</label><select id="format"><option value="portrait" selected>عمودي 1080×1350 — منشور إعلاني</option><option value="square">مربع 1080×1080</option><option value="story">قصة 1080×1920</option><option value="wide">أفقي 1920×1080</option><option value="posterA4">بوستر A4 للطباعة 2480×3508</option><option value="posterA3">بوستر A3 للطباعة 3508×4961</option><option value="cover">غلاف رأسي 1080×1920</option><option value="landscapePost">منشور أفقي 1200×630</option></select></div>
 <div class="field"><label>العبارة العلوية</label><input id="posterEyebrow" value="تجربة جديدة لاكتشاف الوجهات اليمنية"></div>
 <div class="field"><label>العنوان</label><textarea id="posterHeadline" maxlength="90">أين تبدأ الحكاية</textarea><div class="muted" id="headlineCount">حتى 6 كلمات</div></div>
 <div class="field"><label>النص المساند</label><textarea id="posterSub" placeholder="رسالة قصيرة توضح الإعلان">وجهتك القادمة أقرب مما تتخيل</textarea></div>
 <div class="field"><label>التذييل</label><input id="posterFooter" value="masar-ym.vercel.app"></div>
 <div class="field"><label>حالة الخلفيات</label><div class="muted" id="posterImageStatus">الصور السابقة والسبع عشرة صورة الجديدة متاحة للاختيار من المعرض والقائمة.</div></div>
-<div class="panel" style="padding:13px"><h2>أدوات ضبط العنصر</h2>
-<div class="field"><label>العنصر المراد تعديله</label><select id="editLayer"><option value="eyebrow">العبارة العلوية</option><option value="headline" selected>العنوان الرئيسي</option><option value="sub">النص المساند</option><option value="logo">شعار مسار</option><option value="footer">رابط الموقع</option></select></div>
+<div class="panel" style="padding:13px"><h2>ضبط صورة الخلفية</h2><div class="field"><label>حجم الخلفية <span id="bgScaleValue">100%</span></label><input id="bgScale" type="range" min="50" max="200" value="100"></div><div class="field"><label>الموقع الأفقي <span id="bgXValue">0</span></label><input id="bgX" type="range" min="-600" max="600" value="0"></div><div class="field"><label>الموقع الرأسي <span id="bgYValue">0</span></label><input id="bgY" type="range" min="-900" max="900" value="0"></div><button type="button" class="secondary" id="resetBackground">إعادة ضبط الخلفية</button><p class="muted">حرّك الخلفية وكبّرها أو صغّرها داخل مساحة التصميم.</p></div><div class="panel" style="padding:13px"><h2>أدوات ضبط العنصر</h2>
+<div class="field"><label>العنصر المراد تعديله</label><select id="editLayer"><option value="eyebrow">العبارة العلوية</option><option value="headline" selected>العنوان الرئيسي</option><option value="sub">النص المساند</option><option value="logo">شعار مسار</option><option value="footer">رابط الموقع</option><option value="divider">الخط تحت العبارة العلوية</option></select></div>
 <div class="field"><label>الحجم <span id="layerScaleValue">100%</span></label><input id="layerScale" type="range" min="50" max="160" value="100"></div>
 <div class="field"><label>الموقع الأفقي <span id="layerXValue">0</span></label><input id="layerX" type="range" min="-250" max="250" value="0"></div>
 <div class="field"><label>الموقع الرأسي <span id="layerYValue">0</span></label><input id="layerY" type="range" min="-350" max="350" value="0"></div>
 <div class="actions"><button type="button" class="secondary" id="resetLayer">إعادة ضبط العنصر</button><button type="button" class="quiet" id="resetLayers">إعادة ضبط الكل</button></div>
-<p class="muted">القيم تؤثر على العنصر المحدد فقط، ولا تظهر أدوات التحديد في ملف PNG النهائي.</p></div>
+<p class="muted">لتحريك الخط وحده اختر «الخط تحت العبارة العلوية»، ولتحريكهما معاً اختر «العبارة العلوية». لا تظهر أدوات التحديد في ملف PNG النهائي.</p></div>
 <div class="notice">تظهر الصور الجديدة بجانب الخلفيات والتصاميم السابقة. العنوان العربي والنص المساند والشعار الرسمي والتذييل طبقات مستقلة قابلة للتعديل، دون إطارات.</div>
 </div></div>
 </section>
@@ -119,7 +119,7 @@ function renderChecklist(){const checks=['الشعار الرسمي واضح و�
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('exportJson').onclick=()=>{const data={campaign:readBrief(),sequence,assets,approved:[...approved],exportedAt:new Date().toISOString(),note:'Draft campaign plan. Human review required.'};download('masar-campaign.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))};
 $('exportCsv').onclick=()=>{const rows=[['stage','title','copy','visual_direction','formats','status'],...assets.map(a=>[a.stage,a.title,a.copy,a.visual,a.formats,a.status])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('masar-campaign-assets.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))};
-const canvas=$('poster'),ctx=canvas.getContext('2d');const sizes={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],wide:[1920,1080]};
+const canvas=$('poster'),ctx=canvas.getContext('2d');const sizes={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],wide:[1920,1080],posterA4:[2480,3508],posterA3:[3508,4961],cover:[1080,1920],landscapePost:[1200,630]};
 function wrap(text,x,y,max,lh,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='right';let words=text.split(/\s+/),line='',lines=[];for(const word of words){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);lines.slice(0,5).forEach((l,i)=>ctx.fillText(l,x,y+i*lh))}
 const assetRoot='../';
 const posterBackgrounds={
@@ -204,8 +204,8 @@ masarLogo=loadCampaignImage(assetRoot+'campaign-ready/official-logo-white.png',(
 });
 function drawCover(img,w,h){
  if(!img||!img.complete||!img.naturalWidth)return false;
- const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=img.naturalWidth*scale,sh=img.naturalHeight*scale;
- ctx.drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh);return true;
+ const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight)*(backgroundEdit.scale||1),sw=img.naturalWidth*scale,sh=img.naturalHeight*scale;
+ ctx.drawImage(img,(w-sw)/2+(backgroundEdit.x||0),(h-sh)/2+(backgroundEdit.y||0),sw,sh);return true;
 }
 function wrapPosterText(text,x,y,maxWidth,lineHeight,font,color,align,maxLines=3){
  ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.direction='rtl';
@@ -214,8 +214,8 @@ function wrapPosterText(text,x,y,maxWidth,lineHeight,font,color,align,maxLines=3
  if(line)lines.push(line);
  lines.slice(0,maxLines).forEach((value,index)=>ctx.fillText(value,x,y+index*lineHeight));
 }
-const layerDefaults={eyebrow:{x:0,y:0,scale:1},headline:{x:0,y:0,scale:1},sub:{x:0,y:0,scale:1},logo:{x:0,y:0,scale:1},footer:{x:0,y:0,scale:1}};
-const layerEdits=JSON.parse(localStorage.getItem('masar-poster-layer-edits-v2')||'{}');
+const layerDefaults={eyebrow:{x:0,y:0,scale:1},headline:{x:0,y:0,scale:1},sub:{x:0,y:0,scale:1},logo:{x:0,y:0,scale:1},footer:{x:0,y:0,scale:1},divider:{x:0,y:0,scale:1}};
+const layerEdits=JSON.parse(localStorage.getItem('masar-poster-layer-edits-v2')||'{}');const backgroundEdit=JSON.parse(localStorage.getItem('masar-poster-background-edit')||'{"x":0,"y":0,"scale":1}');
 function withLayer(name,w,h,paint){const v=layerEdits[name]||layerDefaults[name];ctx.save();ctx.translate(w/2+v.x,h/2+v.y);ctx.scale(v.scale,v.scale);ctx.translate(-w/2,-h/2);paint();ctx.restore()}
 function syncLayerControls(){const name=$('editLayer')?.value||'headline',v=layerEdits[name]||layerDefaults[name];[['layerScale',Math.round(v.scale*100)],['layerX',v.x],['layerY',v.y]].forEach(([id,value])=>{const el=$(id);if(el)el.value=value});$('layerScaleValue').textContent=Math.round(v.scale*100)+'%';$('layerXValue').textContent=v.x;$('layerYValue').textContent=v.y}
 function drawPoster(){
@@ -224,13 +224,13 @@ function drawPoster(){
  const background=loadedBackgrounds[key],scale=Math.min(w/1080,h/1350);
  ctx.fillStyle='#17634e';ctx.fillRect(0,0,w,h);
  if(!drawCover(background,w,h)){ctx.save();ctx.fillStyle='#fff';ctx.font='600 '+Math.max(22,30*scale)+'px "Readex Pro"';ctx.textAlign='center';ctx.direction='rtl';ctx.fillText('جارٍ تحميل الخلفية…',w/2,h*.48);ctx.restore();}
- ctx.fillStyle='rgba(7,54,43,.13)';ctx.fillRect(0,0,w,h);
- let top=ctx.createLinearGradient(0,0,0,h*.34);top.addColorStop(0,'rgba(5,42,34,.58)');top.addColorStop(1,'rgba(5,42,34,0)');ctx.fillStyle=top;ctx.fillRect(0,0,w,h*.34);
- let bottom=ctx.createLinearGradient(0,h*.40,0,h);bottom.addColorStop(0,'rgba(5,42,34,0)');bottom.addColorStop(.34,'rgba(5,42,34,.42)');bottom.addColorStop(1,'rgba(5,42,34,.82)');ctx.fillStyle=bottom;ctx.fillRect(0,h*.40,w,h*.60);
+ ctx.fillStyle='rgba(7,54,43,.045)';ctx.fillRect(0,0,w,h);
+ let top=ctx.createLinearGradient(0,0,0,h*.34);top.addColorStop(0,'rgba(5,42,34,.34)');top.addColorStop(1,'rgba(5,42,34,0)');ctx.fillStyle=top;ctx.fillRect(0,0,w,h*.34);
+ let bottom=ctx.createLinearGradient(0,h*.40,0,h);bottom.addColorStop(0,'rgba(5,42,34,0)');bottom.addColorStop(.34,'rgba(5,42,34,.24)');bottom.addColorStop(1,'rgba(5,42,34,.62)');ctx.fillStyle=bottom;ctx.fillRect(0,h*.40,w,h*.60);
  if(masarLogo.complete&&masarLogo.naturalWidth){withLayer('logo',w,h,()=>{const lw=w*.19,lh=lw*masarLogo.naturalHeight/masarLogo.naturalWidth;ctx.drawImage(masarLogo,(w-lw)/2,h*.055,lw,lh)})}
  ctx.save();ctx.shadowColor='rgba(0,0,0,.34)';ctx.shadowBlur=10*scale;
  withLayer('eyebrow',w,h,()=>wrapPosterText($('posterEyebrow').value,w/2,h*.565,w*.82,30*scale,'600 '+Math.max(20,23*scale)+'px "Readex Pro"','#d9f3e5','center',2));
- ctx.shadowBlur=0;ctx.strokeStyle='rgba(169,227,194,.95)';ctx.lineWidth=3*scale;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(w*.45,h*.625);ctx.lineTo(w*.55,h*.625);ctx.stroke();
+ ctx.shadowBlur=0;withLayer('divider',w,h,()=>{ctx.strokeStyle='rgba(169,227,194,.95)';ctx.lineWidth=3*scale;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(w*.45,h*.625);ctx.lineTo(w*.55,h*.625);ctx.stroke()});
  withLayer('headline',w,h,()=>wrapPosterText($('posterHeadline').value,w/2,h*.695,w*.84,88*scale,'800 '+Math.max(48,76*scale)+'px "Readex Pro"','#fff','center',3));
  withLayer('sub',w,h,()=>wrapPosterText($('posterSub').value,w/2,h*.79,w*.82,40*scale,'500 '+Math.max(22,26*scale)+'px "Readex Pro"','#eaf3ed','center',3));
  ctx.restore();
@@ -272,6 +272,9 @@ async function exportCampaignPack(){
 }
 $('downloadCampaignPack').onclick=exportCampaignPack;
 function updateLayerValue(id,value){const name=$('editLayer').value,v={...(layerEdits[name]||layerDefaults[name])};if(id==='layerScale')v.scale=Number(value)/100;else v[id==='layerX'?'x':'y']=Number(value);layerEdits[name]=v;localStorage.setItem('masar-poster-layer-edits-v2',JSON.stringify(layerEdits));syncLayerControls();drawPoster()}
+function syncBackgroundControls(){[['bgScale',Math.round((backgroundEdit.scale||1)*100)],['bgX',backgroundEdit.x||0],['bgY',backgroundEdit.y||0]].forEach(([id,v])=>$(id).value=v);$('bgScaleValue').textContent=Math.round((backgroundEdit.scale||1)*100)+'%';$('bgXValue').textContent=backgroundEdit.x||0;$('bgYValue').textContent=backgroundEdit.y||0}
+function updateBackground(id,value){if(id==='bgScale')backgroundEdit.scale=Number(value)/100;else backgroundEdit[id==='bgX'?'x':'y']=Number(value);localStorage.setItem('masar-poster-background-edit',JSON.stringify(backgroundEdit));syncBackgroundControls();drawPoster()}
+$('bgScale').addEventListener('input',e=>updateBackground('bgScale',e.target.value));$('bgX').addEventListener('input',e=>updateBackground('bgX',e.target.value));$('bgY').addEventListener('input',e=>updateBackground('bgY',e.target.value));$('resetBackground').onclick=()=>{backgroundEdit.x=0;backgroundEdit.y=0;backgroundEdit.scale=1;localStorage.setItem('masar-poster-background-edit',JSON.stringify(backgroundEdit));syncBackgroundControls();drawPoster()};syncBackgroundControls();
 $('editLayer').addEventListener('change',syncLayerControls);
 $('layerScale').addEventListener('input',e=>updateLayerValue('layerScale',e.target.value));
 $('layerX').addEventListener('input',e=>updateLayerValue('layerX',e.target.value));
